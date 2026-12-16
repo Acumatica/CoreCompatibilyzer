@@ -12,8 +12,6 @@ namespace CoreCompatibilyzer.Runner.Constants
 		public const string VerbosityLong = "verbosity";
 
 		public const string DisableSuppressionMechanism = "noSuppression";
-		public const string MSBuildPath = "msBuildPath";
-
 		public const string IncludeApiUsages = "withUsages";
 		public const string IncludeAllDistinctApis = "withDistinctApis";
 		public const string ShowMembersOfUsedType = "showMembersOfUsedType";

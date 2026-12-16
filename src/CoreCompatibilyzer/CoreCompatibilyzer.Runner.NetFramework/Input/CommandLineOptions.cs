@@ -48,17 +48,6 @@ namespace CoreCompatibilyzer.Runner.Input
 		public bool DisableSuppressionMechanism { get; }
 
 		/// <summary>
-		/// Optional explicitly specified path to MSBuild. Can be null. If null then MSBuild path is retrieved automatically.
-		/// </summary>
-		/// <value>
-		/// The optional explicitly specified path to MSBuild.
-		/// </value>
-		[Option(longName: CommandLineArgNames.MSBuildPath,
-				HelpText = "This optional parameter allows you to provide explicitly a path to the MSBuild tool that will be used for analysis.\n" +
-						   "By default, MSBuild installations will be searched automatically on the current machine and the latest found version will be used.")]
-		public string? MSBuildPath { get; }
-
-		/// <summary>
 		/// Include details about banned API usages locations. By default, the report includes only a shortened list of used banned API. <br/>
 		/// When this flag is set, the report will include much more details about the location of each banned API call.
 		/// </summary>
@@ -97,7 +86,7 @@ namespace CoreCompatibilyzer.Runner.Input
 		/// </summary>
 		/// <remarks>
 		/// Reports grouping works like this:<br/>
-		/// - First, reports are grouped by filepaths, if "<c>f</c>" or "<c>F</c>" is specified in the grouping.<br/>
+		/// - First, reports are grouped by file paths, if "<c>f</c>" or "<c>F</c>" is specified in the grouping.<br/>
 		/// - Second, reports are grouped by namespaces, if "<c>n</c>" or "<c>N</c>" is specified in the grouping.<br/>
 		/// - Third, reports are grouped by types, if "<c>t</c>" or "<c>T</c>" is specified in the grouping.<br/>
 		/// - Fourth, reports are grouped by APIs, if "<c>a</c>" or "<c>A</c>" is specified in the grouping.<br/>
@@ -113,7 +102,7 @@ namespace CoreCompatibilyzer.Runner.Input
 		Any combination of these characters will specify a report grouping. For example, specify both "ftn" to group results by files, types and namespaces.
 		
 		Reports grouping works like this:
-		  - First, reports are grouped by filepaths, if "f" or "F" is specified in the grouping.
+		  - First, reports are grouped by file paths, if "f" or "F" is specified in the grouping.
 		  - Second, reports are grouped by namespaces, if "n" or "N" is specified in the grouping.
 		  - Third, reports are grouped by types, if "t" or "T" is specified in the grouping.
 		  - Fourth, reports are grouped by APIs, if "a" or "A" is specified in the grouping.
@@ -154,13 +143,12 @@ namespace CoreCompatibilyzer.Runner.Input
 
 		// Constructor arguments order must be the same as the properties order. This allows command line parser to initialize immutable options object via constructor.
 		// See this for details: https://github.com/commandlineparser/commandline/wiki/Immutable-Options-Type
-		public CommandLineOptions(string codeSource, string? verbosity, bool disableSuppressionMechanism, string? msBuildPath, bool includeApiUsages, bool includeAllDistinctApis,
+		public CommandLineOptions(string codeSource, string? verbosity, bool disableSuppressionMechanism, bool includeApiUsages, bool includeAllDistinctApis,
 								  bool showMembersOfUsedType, string? reportGrouping, string? outputFileName, bool outputAbsolutePathsToUsages, string? outputFormat)
 		{
 			CodeSource 					= codeSource;
 			Verbosity 					= verbosity;
 			DisableSuppressionMechanism = disableSuppressionMechanism;
-			MSBuildPath 				= msBuildPath;
 			IncludeApiUsages			= includeApiUsages;
 			IncludeAllDistinctApis		= includeAllDistinctApis;
 			ShowMembersOfUsedType		= showMembersOfUsedType;

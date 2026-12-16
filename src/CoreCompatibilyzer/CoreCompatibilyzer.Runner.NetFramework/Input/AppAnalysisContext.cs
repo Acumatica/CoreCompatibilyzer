@@ -26,9 +26,6 @@ namespace CoreCompatibilyzer.Runner.Input
 		/// </value>
 		public DotNetRuntime TargetRuntime { get; }
 
-		/// <inheritdoc cref="CommandLineOptions.MSBuildPath"/>
-		public string? MSBuildPath { get; }
-
 		/// <inheritdoc cref="CommandLineOptions.DisableSuppressionMechanism"/>
 		public bool DisableSuppressionMechanism { get; }
 
@@ -60,18 +57,17 @@ namespace CoreCompatibilyzer.Runner.Input
 		public OutputFormat OutputFormat { get; }
 
 		/// <summary>
-		/// If true then the unnderlying OS is Linux.
+		/// If true then the underlying OS is Linux.
 		/// </summary>
 		public bool IsRunningOnLinux { get; }
 
-		public AppAnalysisContext(ICodeSource codeSource, DotNetRuntime targetRuntime, bool disableSuppressionMechanism, string? msBuildPath,
-								  ReportMode reportMode, bool includeAllDistinctApis, GroupingMode groupingMode, bool showMembersOfUsedType, string? outputFileName, 
+		public AppAnalysisContext(ICodeSource codeSource, DotNetRuntime targetRuntime, bool disableSuppressionMechanism, ReportMode reportMode, 
+								  bool includeAllDistinctApis, GroupingMode groupingMode, bool showMembersOfUsedType, string? outputFileName, 
 								  bool outputAbsolutePathsToUsages, OutputFormat outputFormat)
 		{
 			CodeSource 					= codeSource.ThrowIfNull(nameof(codeSource));
 			TargetRuntime 				= targetRuntime;
 			DisableSuppressionMechanism = disableSuppressionMechanism;
-			MSBuildPath 				= msBuildPath.NullIfWhiteSpace();
 			ReportMode 					= reportMode;
 			IncludeAllDistinctApis		= includeAllDistinctApis;
 			Grouping 					= groupingMode;

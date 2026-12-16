@@ -41,7 +41,7 @@ namespace CoreCompatibilyzer.Runner.NetFramework
 
 		private static async Task<RunResult> RunValidationWithParsedOptionsAsync(CommandLineOptions commandLineOptions)
 		{
-			if (!TryInitalizeSerilog(commandLineOptions))
+			if (!TryInitializeSerilog(commandLineOptions))
 				return RunResult.RunTimeError;
 
 			using var consoleCancellationSubscription = new ConsoleCancellationSubscription(Log.Logger);
@@ -58,7 +58,7 @@ namespace CoreCompatibilyzer.Runner.NetFramework
 			return analysisResult;
 		}
 
-		private static bool TryInitalizeSerilog(CommandLineOptions commandLineOptions)
+		private static bool TryInitializeSerilog(CommandLineOptions commandLineOptions)
 		{
 			try
 			{
@@ -111,7 +111,7 @@ namespace CoreCompatibilyzer.Runner.NetFramework
 			return Task.FromResult(RunResult.RunTimeError);
 		}
 
-		[SuppressMessage("CodeQuality", "Serilog004:Constant MessageTemplate verifier", Justification = "No need for structured loghing here")]
+		[SuppressMessage("CodeQuality", "Serilog004:Constant MessageTemplate verifier", Justification = "No need for structured logging here")]
 		private static void OutputValidationResult(RunResult runResult, CodeSourceType codeSourceType)
 		{
 			switch (runResult)
