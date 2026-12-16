@@ -103,7 +103,7 @@ namespace CoreCompatibilyzer.StaticAnalysis
 						return alreadyCollectedInfos;
 
 					int oldCount = alreadyCollectedInfos?.Count ?? 0;
-					alreadyCollectedInfos = GetBannedInfosFromType(typeSymbol, alreadyCollectedInfos, checkInterfaces);
+					alreadyCollectedInfos = GetBannedInfosFromType(baseType, alreadyCollectedInfos, checkInterfaces);
 
 					// If we found something incompatible there is no need to go lower. We don't need to report whole incompatible inheritance chain
 					int newCount = alreadyCollectedInfos?.Count ?? 0;
