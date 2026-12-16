@@ -4,7 +4,7 @@
 
 		<AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
 		<GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
-		<LangVersion>11.0</LangVersion>
+		<LangVersion>13.0</LangVersion>
 		<Nullable>enable</Nullable>
 	</PropertyGroup>
 
@@ -12,7 +12,9 @@
 		<AssemblyTitle>CoreCompatibilyzer.Test</AssemblyTitle>
 		<AssemblyName>CoreCompatibilyzer.Test</AssemblyName>
 		<Company>Acumatica</Company>
-		<Copyright>Copyright © 2025 Acumatica, Inc.</Copyright>
+		<Authors>$(Company)</Authors>
+		<Copyright>Copyright © $([System.DateTime]::Now.Year) $(Company)</Copyright>
+		
 		<Version>1.1.1.0</Version>
 	</PropertyGroup>
 

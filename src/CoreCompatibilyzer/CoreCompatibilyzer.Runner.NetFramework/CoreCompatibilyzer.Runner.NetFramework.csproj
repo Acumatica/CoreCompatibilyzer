@@ -5,7 +5,7 @@
 		<AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
 		<Deterministic>True</Deterministic>
 		<OutDir>bin\$(Configuration)\</OutDir>
-		<LangVersion>11.0</LangVersion>
+		<LangVersion>13.0</LangVersion>
 		<Nullable>enable</Nullable>
 		<WarningLevel>5</WarningLevel>
 		<DebugType>embedded</DebugType>
@@ -15,7 +15,8 @@
 		<AssemblyTitle>CoreCompatibilyzer.Runner.NetFramework</AssemblyTitle>
 		<AssemblyName>CoreCompatibilyzer.Runner.NetFramework</AssemblyName>
 		<Company>Acumatica</Company>
-		<Copyright>Copyright © 2025 Acumatica, Inc.</Copyright>
+		<Authors>$(Company)</Authors>
+		<Copyright>Copyright © $([System.DateTime]::Now.Year) $(Company)</Copyright>
 		<Version>1.1.1.0</Version>
 	</PropertyGroup>
 

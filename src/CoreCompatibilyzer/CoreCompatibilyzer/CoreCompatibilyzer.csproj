@@ -6,7 +6,7 @@
 
 		<!-- Avoid ID conflicts with the package project. -->
 		<PackageId>*$(MSBuildProjectFile)*</PackageId>
-		<LangVersion>11.0</LangVersion>
+		<LangVersion>13.0</LangVersion>
 		<Nullable>enable</Nullable>
 		<EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
 		<Description>The static analyzer for .Net Core 2.1 compatibility</Description>
@@ -17,7 +17,8 @@
 		<AssemblyTitle>CoreCompatibilyzer</AssemblyTitle>
 		<AssemblyName>CoreCompatibilyzer</AssemblyName>
 		<Company>Acumatica</Company>
-		<Copyright>Copyright © 2025 Acumatica, Inc.</Copyright>
+		<Authors>$(Company)</Authors>
+		<Copyright>Copyright © $([System.DateTime]::Now.Year) $(Company)</Copyright>
 		<Version>1.1.1.0</Version>
 	</PropertyGroup>
 	
