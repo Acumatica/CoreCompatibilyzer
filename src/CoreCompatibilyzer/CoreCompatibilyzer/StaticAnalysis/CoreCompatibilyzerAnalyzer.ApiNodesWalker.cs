@@ -117,20 +117,30 @@ namespace CoreCompatibilyzer.StaticAnalysis
 			/// Skip visit of the namespace declaration name.
 			/// </summary>
 			/// <param name="namespaceDeclaration">The namespace declaration.</param>
-			public override void VisitNamespaceDeclaration(NamespaceDeclarationSyntax namespaceDeclaration)
+			public override void VisitNamespaceDeclaration(NamespaceDeclarationSyntax namespaceDeclaration) =>
+				VisitNamespaceNode(namespaceDeclaration);
+
+			/// <summary>
+			/// Skip visit of the namespace declaration name.
+			/// </summary>
+			/// <param name="namespaceDeclaration">The namespace declaration.</param>
+			public override void VisitFileScopedNamespaceDeclaration(FileScopedNamespaceDeclarationSyntax fileScopedNamespaceDeclaration) =>
+				VisitNamespaceNode(fileScopedNamespaceDeclaration);
+
+			private void VisitNamespaceNode(BaseNamespaceDeclarationSyntax baseNamespaceDeclaration)
 			{
 				Cancellation.ThrowIfCancellationRequested();
 
-				foreach (var attributeList in namespaceDeclaration.AttributeLists)
+				foreach (var attributeList in baseNamespaceDeclaration.AttributeLists)
 					attributeList.Accept(this);
 
-				foreach (var @using in namespaceDeclaration.Usings)
+				foreach (var @using in baseNamespaceDeclaration.Usings)
 					@using.Accept(this);
 
-				foreach (var @extern in namespaceDeclaration.Externs)
+				foreach (var @extern in baseNamespaceDeclaration.Externs)
 					@extern.Accept(this);
 
-				foreach (var member in namespaceDeclaration.Members)
+				foreach (var member in baseNamespaceDeclaration.Members)
 					member.Accept(this);
 			}
 
