@@ -14,12 +14,12 @@
 		<Authors>$(Company)</Authors>
 		<Copyright>Copyright © $([System.DateTime]::Now.Year) $(Company)</Copyright>
 
-		<Version>1.1.1.0</Version>
+		<Version>1.2.0.0</Version>
 	</PropertyGroup>
 
 	<PropertyGroup>
 		<PackageId>CoreCompatibilyzer</PackageId>
-		<PackageVersion>1.1.1.0</PackageVersion>
+		<PackageVersion>1.2.0.0</PackageVersion>
 		<PackageLicenseUrl>https://github.com/Acumatica/CoreCompatibilyzer/blob/main/LICENSE.txt</PackageLicenseUrl>
 		<!--<PackageProjectUrl>http://PROJECT_URL_HERE_OR_DELETE_THIS_LINE</PackageProjectUrl>-->
 		<PackageIcon>packageIcon.png</PackageIcon>
