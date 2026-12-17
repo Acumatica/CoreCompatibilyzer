@@ -21,7 +21,7 @@ namespace CoreCompatibilyzer.ApiData.Providers
 
 		public FileDataProvider(string filePath)
 		{
-			_filePath = filePath.ThrowIfNullOrWhiteSpace(nameof(filePath));
+			_filePath = filePath.ThrowIfNullOrWhiteSpace();
 		}
 
 		/// <inheritdoc/>

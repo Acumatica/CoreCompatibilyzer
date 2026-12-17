@@ -46,7 +46,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Suppression
 		private static void ReportDiagnosticWithSuppressionCheck(Diagnostic diagnostic, Action<Diagnostic> reportDiagnostic, 
 																 CancellationToken cancellation)
 		{
-			diagnostic.ThrowIfNull(nameof(diagnostic));
+			diagnostic.ThrowIfNull();
 			cancellation.ThrowIfCancellationRequested();
 
 			if (!UseSuppression || !IsSuppressedByComment(diagnostic, cancellation))

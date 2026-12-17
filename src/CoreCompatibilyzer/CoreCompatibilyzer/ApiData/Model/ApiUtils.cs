@@ -47,7 +47,7 @@ namespace CoreCompatibilyzer.ApiData.Model
 
 
 		public static ApiKind GetApiKind(this ISymbol symbol) =>
-			symbol.ThrowIfNull(nameof(symbol)) switch
+			symbol.ThrowIfNull() switch
 			{
 				INamespaceSymbol => ApiKind.Namespace,
 				ITypeSymbol      => ApiKind.Type,

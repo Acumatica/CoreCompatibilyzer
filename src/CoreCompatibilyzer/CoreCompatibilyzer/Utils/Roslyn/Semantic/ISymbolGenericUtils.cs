@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using System.Runtime.CompilerServices;
 
@@ -17,7 +18,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 	public static class ISymbolGenericUtils
 	{
 		public static bool IsReadOnly(this ISymbol symbol) =>
-			symbol.ThrowIfNull(nameof(symbol)) switch
+			symbol.ThrowIfNull() switch
 			{
 				IFieldSymbol field 		 => field.IsReadOnly,
 				IPropertySymbol property => property.IsReadOnly,
@@ -34,11 +35,11 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 		/// </returns>
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static bool IsExplicitlyDeclared(this ISymbol symbol) =>
-			!symbol.ThrowIfNull(nameof(symbol)).IsImplicitlyDeclared && symbol.CanBeReferencedByName;
+			!symbol.ThrowIfNull().IsImplicitlyDeclared && symbol.CanBeReferencedByName;
 
 		public static bool IsDeclaredInType(this ISymbol symbol, ITypeSymbol? type)
 		{
-			symbol.ThrowIfNull(nameof(symbol));
+			symbol.ThrowIfNull();
 		
 			if (type == null || symbol.ContainingType == null)
 				return false;
@@ -61,8 +62,8 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 												 bool checkForDerivedAttributes = true)
 		where TSymbol : class, ISymbol
 		{
-			symbol.ThrowIfNull(nameof(symbol));
-			attributeType.ThrowIfNull(nameof(attributeType));
+			symbol.ThrowIfNull();
+			attributeType.ThrowIfNull();
 
 			Func<TSymbol, bool> attributeCheck = checkForDerivedAttributes
 				? HasDerivedAttribute
@@ -90,32 +91,32 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 		}
 
 		/// <summary>
-		/// Gets the <paramref name="symbol"/> and its overriden symbols.
+		/// Gets the <paramref name="symbol"/> and its overridden symbols.
 		/// </summary>
 		/// <param name="symbol">The symbol to act on.</param>
 		/// <returns>
-		/// The <paramref name="symbol"/> and its overriden symbols.
+		/// The <paramref name="symbol"/> and its overridden symbols.
 		/// </returns>
 		public static IEnumerable<TSymbol> GetOverriddenAndThis<TSymbol>(this TSymbol symbol)
 		where TSymbol : class, ISymbol
 		{
-			if (symbol.ThrowIfNull(nameof(symbol)).IsOverride)
+			if (symbol.ThrowIfNull().IsOverride)
 				return GetOverriddenImpl(symbol, includeThis: true);
 			else
 				return new[] { symbol };
 		}
 
 		/// <summary>
-		/// Gets the overriden symbols of <paramref name="symbol"/>.
+		/// Gets the overridden symbols of <paramref name="symbol"/>.
 		/// </summary>
 		/// <param name="symbol">The symbol to act on.</param>
 		/// <returns>
-		/// The overriden symbols of <paramref name="symbol"/>.
+		/// The overridden symbols of <paramref name="symbol"/>.
 		/// </returns>
 		public static IEnumerable<TSymbol> GetOverridden<TSymbol>(this TSymbol symbol)
 		where TSymbol : class, ISymbol
 		{
-			if (symbol.ThrowIfNull(nameof(symbol)).IsOverride)
+			if (symbol.ThrowIfNull().IsOverride)
 				return GetOverriddenImpl(symbol, includeThis: false);
 			else
 				return Enumerable.Empty<TSymbol>();
@@ -145,5 +146,33 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 				_						 => null
 			};
 		}
+
+		public static ImmutableArray<IParameterSymbol>? Parameters(this ISymbol symbol) =>
+			symbol.ThrowIfNull() switch
+			{
+				IMethodSymbol method 	 => method.Parameters,
+				IPropertySymbol property => property.Parameters,
+				_ 						 => null
+			};
+
+		/// <summary>
+		/// A <see cref="Location"/> extension method that returns <see langword="null"/> if location's <see cref="Location.Kind"/> is <see cref="LocationKind.None"/>.
+		/// </summary>
+		/// <param name="location">The location to act on.</param>
+		/// <returns>
+		/// The location or <see langword="null"/> if location's kind is <see cref="LocationKind.None"/>.
+		/// </returns>
+		/// <remarks>
+		/// This method is a safety wrapper for locations that are obtained from <see cref="SyntaxToken.GetLocation"/> tokens.<br/>
+		/// Syntax tokens may return a special null-object location with <see cref="LocationKind.None"/> kind.<br/>
+		/// Such "null-object" location will prevent the usage of any fallback location that could have been obtained from coalesce chaining if the location was null.<br/>
+		/// This helper allows to use coalesce chaining with fallback locations in a safe manner.<br/><br/>
+		/// Note, that locations obtained from <see cref="CSharpSyntaxNode.GetLocation"/> do not need to be checked this way.
+		/// </remarks>
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public static Location? NullIfLocationKindIsNone(this Location? location) =>
+			location?.Kind == LocationKind.None
+				? null
+				: location;
 	}
 }

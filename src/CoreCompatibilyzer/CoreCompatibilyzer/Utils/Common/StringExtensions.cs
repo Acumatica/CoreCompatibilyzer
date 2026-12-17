@@ -31,7 +31,7 @@ namespace CoreCompatibilyzer.Utils.Common
 		[DebuggerStepThrough]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static bool IsEmpty(this string source) =>
-			source.ThrowIfNull(nameof(source)).Length == 0;
+			source.ThrowIfNull().Length == 0;
 
 		/// <summary>
 		/// Joins strings in <paramref name="strings"/> with a <paramref name="separator"/>. 

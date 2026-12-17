@@ -18,7 +18,7 @@ namespace CoreCompatibilyzer.StaticAnalysis.ApiInfoRetrievers
 
         public DirectApiInfoRetriever(IApiStorage apiStorage)
         {
-			Storage = apiStorage.ThrowIfNull(nameof(apiStorage));
+			Storage = apiStorage.ThrowIfNull();
         }
 
 		public ApiSearchResult? GetInfoForApi(ISymbol apiSymbol)

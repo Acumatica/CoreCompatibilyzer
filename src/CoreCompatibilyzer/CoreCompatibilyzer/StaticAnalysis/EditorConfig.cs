@@ -20,8 +20,8 @@ namespace CoreCompatibilyzer.StaticAnalysis
 
 		public static string GetDiagnosticOptionFullName(this DiagnosticDescriptor diagnosticDescriptor, string optionName)
 		{
-			diagnosticDescriptor.ThrowIfNull(nameof(diagnosticDescriptor));
-			return $"{DotNetDiagnosticOptionsPrefix}.{diagnosticDescriptor.Id}.{optionName.ThrowIfNullOrWhiteSpace(nameof(optionName))}";
+			diagnosticDescriptor.ThrowIfNull();
+			return $"{DotNetDiagnosticOptionsPrefix}.{diagnosticDescriptor.Id}.{optionName.ThrowIfNullOrWhiteSpace()}";
 		}
 
 		#region Editorconfig experimental code parts that need to be integrated into analyzer later

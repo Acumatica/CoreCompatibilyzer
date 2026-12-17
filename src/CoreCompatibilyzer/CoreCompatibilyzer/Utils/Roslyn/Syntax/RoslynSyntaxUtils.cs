@@ -7,6 +7,7 @@ using System.Threading;
 using System.Threading.Tasks;
 
 using CoreCompatibilyzer.Utils.Common;
+using CoreCompatibilyzer.Utils.Roslyn.Semantic;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -18,8 +19,8 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Syntax
 	{
 		public static bool IsLocalVariable(this SemanticModel semanticModel, MethodDeclarationSyntax containingMethod, string? variableName)
 		{
-			semanticModel.ThrowIfNull(nameof(semanticModel));
-			containingMethod.ThrowIfNull(nameof(containingMethod));
+			semanticModel.ThrowIfNull();
+			containingMethod.ThrowIfNull();
 
 			if (variableName.IsNullOrWhiteSpace())
 				return false;
@@ -53,8 +54,8 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Syntax
 				ArrayCreationExpressionSyntax arrayCreation
 					when arrayCreation.Initializer != null => arrayCreation.Initializer.Expressions.Count,
 
-				ArrayCreationExpressionSyntax arrayCreationWithouInitializer => TryGetSizeOfSingleDimensionalNonJaggedArray(arrayCreationWithouInitializer.Type, 
-																															semanticModel, cancellationToken),
+				ArrayCreationExpressionSyntax arrayCreationWithoutInitializer => TryGetSizeOfSingleDimensionalNonJaggedArray(arrayCreationWithoutInitializer.Type, 
+																															 semanticModel, cancellationToken),
 				ImplicitArrayCreationExpressionSyntax implicitArrayCreation  => implicitArrayCreation.Initializer?.Expressions.Count,
 				InitializerExpressionSyntax initializerExpression
 					when initializerExpression.IsKind(SyntaxKind.ArrayInitializerExpression) => initializerExpression.Expressions.Count,
@@ -143,7 +144,8 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Syntax
 		public static Location? GetLocation(this AttributeData? attribute, CancellationToken cancellationToken = default) =>
 			attribute?.ApplicationSyntaxReference
 					 ?.GetSyntax(cancellationToken)
-					 ?.GetLocation();
+					 ?.GetLocation()
+					  .NullIfLocationKindIsNone();
 
 		public static IEnumerable<SyntaxToken> GetIdentifiers(this MemberDeclarationSyntax? member) =>
 			member switch
@@ -165,8 +167,8 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Syntax
 		public static Accessibility? GetAccessibility(this MemberDeclarationSyntax member, SemanticModel semanticModel,
 													 CancellationToken cancellationToken = default)
 		{
-			member.ThrowIfNull(nameof(member));
-			semanticModel.ThrowIfNull(nameof(semanticModel));
+			member.ThrowIfNull();
+			semanticModel.ThrowIfNull();
 			
 			switch (member)
 			{		
@@ -210,7 +212,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Syntax
 		}
 
 		public static bool IsPartial(this TypeDeclarationSyntax typeDeclaration) =>
-			typeDeclaration.ThrowIfNull(nameof(typeDeclaration))
+			typeDeclaration.ThrowIfNull()
 						   .Modifiers
 						   .Any(SyntaxKind.PartialKeyword);
 		
@@ -223,7 +225,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Syntax
 		}
 
 		public static SyntaxTokenList GetModifiers(this SyntaxNode member) =>
-			member.ThrowIfNull(nameof(member)) switch
+			member.ThrowIfNull() switch
 			{
 				BasePropertyDeclarationSyntax basePropertyDeclaration => basePropertyDeclaration.Modifiers,
 				BaseMethodDeclarationSyntax baseMethodDeclaration     => baseMethodDeclaration.Modifiers,
@@ -259,7 +261,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Syntax
 
 		public static IEnumerable<AttributeSyntax> GetAttributes(this MemberDeclarationSyntax member)
 		{
-			member.ThrowIfNull(nameof(member));
+			member.ThrowIfNull();
 			return GetAttributesImpl();
 
 			IEnumerable<AttributeSyntax> GetAttributesImpl()
@@ -305,14 +307,35 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Syntax
 			return SyntaxFactory.Comment(comment);
 		}
 
+		public static BaseArgumentListSyntax? GetArgumentListFromNodeOrParentNode(this SyntaxNode node)
+		{
+			if (node == null)
+				return null;
+
+			var parentNode = node.Parent;
+			var callSite = parentNode switch
+			{
+				MemberAccessExpressionSyntax memberAccess when memberAccess.Name 	== node => memberAccess,
+				MemberBindingExpressionSyntax memberBinding when memberBinding.Name == node => memberBinding,
+				_ 																			=> node
+			};
+
+			var argumentList = callSite.GetArgumentsList();
+			argumentList ??= callSite.Parent is InvocationExpressionSyntax invocation && invocation.Expression == callSite
+				? invocation.ArgumentList
+				: null;
+
+			return argumentList;
+		}
+
 		public static BaseArgumentListSyntax? GetArgumentsList(this SyntaxNode callSite) =>
 			callSite switch
 			{
-				InvocationExpressionSyntax invocation                           => invocation.ArgumentList,
-				ElementAccessExpressionSyntax elementAccess                     => elementAccess.ArgumentList,
-				ObjectCreationExpressionSyntax objectCreation                   => objectCreation.ArgumentList,
-				ElementBindingExpressionSyntax elementBinding                   => elementBinding.ArgumentList,
-				_                                                               => null
+				InvocationExpressionSyntax invocation 		  => invocation.ArgumentList,
+				ElementAccessExpressionSyntax elementAccess   => elementAccess.ArgumentList,
+				ObjectCreationExpressionSyntax objectCreation => objectCreation.ArgumentList,
+				ElementBindingExpressionSyntax elementBinding => elementBinding.ArgumentList,
+				_ 											  => null
 			};
 
 		public static string? GetDocTagName(this XmlNodeSyntax docTagNode) => docTagNode switch

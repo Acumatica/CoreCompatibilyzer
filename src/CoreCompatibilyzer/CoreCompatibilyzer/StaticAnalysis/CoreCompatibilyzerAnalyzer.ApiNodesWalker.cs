@@ -93,7 +93,7 @@ namespace CoreCompatibilyzer.StaticAnalysis
 				Cancellation.ThrowIfCancellationRequested();
 
 				if (usingDirectiveNode.Name == null ||
-					SemanticModel.GetSymbolOrFirstCandidate(usingDirectiveNode.Name, Cancellation) is not ISymbol typeOrNamespaceSymbol)
+					SemanticModel.GetSymbolOrBestCandidate(usingDirectiveNode.Name, Cancellation) is not ISymbol typeOrNamespaceSymbol)
 				{
 					return;
 				}
@@ -117,20 +117,30 @@ namespace CoreCompatibilyzer.StaticAnalysis
 			/// Skip visit of the namespace declaration name.
 			/// </summary>
 			/// <param name="namespaceDeclaration">The namespace declaration.</param>
-			public override void VisitNamespaceDeclaration(NamespaceDeclarationSyntax namespaceDeclaration)
+			public override void VisitNamespaceDeclaration(NamespaceDeclarationSyntax namespaceDeclaration) =>
+				VisitNamespaceNode(namespaceDeclaration);
+
+			/// <summary>
+			/// Skip visit of the namespace declaration name.
+			/// </summary>
+			/// <param name="namespaceDeclaration">The namespace declaration.</param>
+			public override void VisitFileScopedNamespaceDeclaration(FileScopedNamespaceDeclarationSyntax fileScopedNamespaceDeclaration) =>
+				VisitNamespaceNode(fileScopedNamespaceDeclaration);
+
+			private void VisitNamespaceNode(BaseNamespaceDeclarationSyntax baseNamespaceDeclaration)
 			{
 				Cancellation.ThrowIfCancellationRequested();
 
-				foreach (var attributeList in namespaceDeclaration.AttributeLists)
+				foreach (var attributeList in baseNamespaceDeclaration.AttributeLists)
 					attributeList.Accept(this);
 
-				foreach (var @using in namespaceDeclaration.Usings)
+				foreach (var @using in baseNamespaceDeclaration.Usings)
 					@using.Accept(this);
 
-				foreach (var @extern in namespaceDeclaration.Externs)
+				foreach (var @extern in baseNamespaceDeclaration.Externs)
 					@extern.Accept(this);
 
-				foreach (var member in namespaceDeclaration.Members)
+				foreach (var member in baseNamespaceDeclaration.Members)
 					member.Accept(this);
 			}
 
@@ -138,7 +148,7 @@ namespace CoreCompatibilyzer.StaticAnalysis
 			{
 				Cancellation.ThrowIfCancellationRequested();
 
-				if (SemanticModel.GetSymbolOrFirstCandidate(genericNameNode, Cancellation) is not ISymbol symbol)
+				if (SemanticModel.GetSymbolOrBestCandidate(genericNameNode, Cancellation) is not ISymbol symbol)
 				{
 					Cancellation.ThrowIfCancellationRequested();
 					base.VisitGenericName(genericNameNode);
@@ -156,7 +166,9 @@ namespace CoreCompatibilyzer.StaticAnalysis
 					if (bannedTypeInfos?.Count > 0)
 					{
 						var location = GetLocationFromNode(genericNameNode);
-						ReportApiList(typeSymbol, bannedTypeInfos, location);
+
+						if (location != null)
+							ReportApiList(typeSymbol, bannedTypeInfos, location);
 					}
 				}
 				else if(GetBannedSymbolInfoForNonTypeSymbol(symbol) is ApiSearchResult bannedSymbolInfo)
@@ -169,12 +181,14 @@ namespace CoreCompatibilyzer.StaticAnalysis
 				base.VisitGenericName(genericNameNode);
 
 				//----------------------------------------------------Local Function-----------------------------------------
-				static Location GetLocationFromNode(GenericNameSyntax genericNameNode)
+				static Location? GetLocationFromNode(GenericNameSyntax genericNameNode)
 				{
 					var typeName = genericNameNode.Identifier.ValueText;
-					return !typeName.IsNullOrWhiteSpace()
-						? (genericNameNode.Identifier.GetLocation() ?? genericNameNode.GetLocation())
+					var location = !typeName.IsNullOrWhiteSpace()
+						? (genericNameNode.Identifier.GetLocation().NullIfLocationKindIsNone() ?? genericNameNode.GetLocation())
 						: genericNameNode.GetLocation();
+
+					return location.NullIfLocationKindIsNone();
 				}
 			}
 
@@ -201,8 +215,8 @@ namespace CoreCompatibilyzer.StaticAnalysis
 			{
 				Cancellation.ThrowIfCancellationRequested();
 
-				ISymbol? accessedMember = SemanticModel.GetSymbolOrFirstCandidate(wholeAccessExpression, Cancellation);
-				accessedMember ??= SemanticModel.GetSymbolOrFirstCandidate(accessMemberExpression, Cancellation);
+				ISymbol? accessedMember = SemanticModel.GetSymbolOrBestCandidate(wholeAccessExpression, Cancellation);
+				accessedMember ??= SemanticModel.GetSymbolOrBestCandidate(accessMemberExpression, Cancellation);
 
 				if (accessedMember == null)
 					return true;
@@ -213,7 +227,7 @@ namespace CoreCompatibilyzer.StaticAnalysis
 					return false;
 
 				expressionBeingAccessed = UnwrapAccessExpressionFromArrayAccess(expressionBeingAccessed);
-				var symbolBeingAccessed = SemanticModel.GetSymbolOrFirstCandidate(expressionBeingAccessed, Cancellation);
+				var symbolBeingAccessed = SemanticModel.GetSymbolOrBestCandidate(expressionBeingAccessed, Cancellation);
 
 				if (symbolBeingAccessed == null || symbolBeingAccessed.Equals(accessedMember.ContainingType, SymbolEqualityComparer.Default))
 					return !IsInWhiteList(accessedMember);
@@ -238,7 +252,7 @@ namespace CoreCompatibilyzer.StaticAnalysis
 			{
 				Cancellation.ThrowIfCancellationRequested();
 
-				if (SemanticModel.GetSymbolOrFirstCandidate(identifierNode, Cancellation) is not ISymbol symbol)
+				if (SemanticModel.GetSymbolOrBestCandidate(identifierNode, Cancellation) is not ISymbol symbol)
 					return;
 
 				Cancellation.ThrowIfCancellationRequested();
@@ -249,7 +263,7 @@ namespace CoreCompatibilyzer.StaticAnalysis
 			{
 				Cancellation.ThrowIfCancellationRequested();
 
-				if (SemanticModel.GetSymbolOrFirstCandidate(qualifiedName, Cancellation) is not ISymbol symbol)
+				if (SemanticModel.GetSymbolOrBestCandidate(qualifiedName, Cancellation) is not ISymbol symbol)
 				{
 					base.VisitQualifiedName(qualifiedName);
 					return;
@@ -289,10 +303,10 @@ namespace CoreCompatibilyzer.StaticAnalysis
 
 				var overridesChain = nonTypeSymbol.GetOverridden();
 
-				foreach (var overridenSymbol in overridesChain)
+				foreach (var overriddenSymbol in overridesChain)
 				{
-					if (_apiBanInfoRetriever.GetInfoForApi(overridenSymbol) is ApiSearchResult bannedOverridenSymbolInfo)
-						return bannedOverridenSymbolInfo;
+					if (_apiBanInfoRetriever.GetInfoForApi(overriddenSymbol) is ApiSearchResult bannedOverriddenSymbolInfo)
+						return bannedOverriddenSymbolInfo;
 				} 
 
 				return null;

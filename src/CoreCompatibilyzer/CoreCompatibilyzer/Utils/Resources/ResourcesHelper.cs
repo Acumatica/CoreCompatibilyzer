@@ -17,7 +17,7 @@ namespace CoreCompatibilyzer.Utils.Resources
 
         public static LocalizableString GetLocalized<TResource>(this string resourceName, ResourceManager resourceManager)
         {
-            resourceManager.ThrowIfNull(nameof(resourceManager));
+            resourceManager.ThrowIfNull();
             return new LocalizableResourceString(resourceName, resourceManager, typeof(TResource));
         }
     }

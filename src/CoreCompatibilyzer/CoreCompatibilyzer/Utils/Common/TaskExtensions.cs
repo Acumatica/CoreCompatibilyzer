@@ -25,7 +25,7 @@ namespace CoreCompatibilyzer.Utils.Common
 		/// </returns>
 		public static Task WithCancellation(this Task task, CancellationToken cancellationToken)
 		{
-			task.ThrowIfNull(nameof(task));
+			task.ThrowIfNull();
 			return WithCancellationImpl(task, cancellationToken);
 
 			//-------------------------------------Local Function-----------------------------------------------------------
@@ -44,7 +44,7 @@ namespace CoreCompatibilyzer.Utils.Common
 		/// <typeparam name="T">Task return type.</typeparam>
 		public static Task<T> WithCancellation<T>(this Task<T> task, CancellationToken cancellationToken)
 		{
-			task.ThrowIfNull(nameof(task));
+			task.ThrowIfNull();
 			return WithCancellationImpl(task, cancellationToken);
 
 			//-------------------------------------Local Function-----------------------------------------------------------

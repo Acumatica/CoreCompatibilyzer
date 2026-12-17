@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
@@ -21,8 +22,8 @@ namespace CoreCompatibilyzer.Utils.Common
 		/// <returns/>
 		[DebuggerStepThrough]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[return: NotNullIfNotNull("obj")]
-		public static T ThrowIfNull<T>(this T? obj, string? paramName = null, string? message = null) =>
+		[return: NotNullIfNotNull(nameof(obj))]
+		public static T ThrowIfNull<T>([NotNull] this T? obj, [CallerArgumentExpression(nameof(obj))] string? paramName = null, string? message = null) =>
 			obj ?? throw NewArgumentNullException(paramName, message);
 		
 		/// <summary>
@@ -37,8 +38,9 @@ namespace CoreCompatibilyzer.Utils.Common
 		/// <returns/>
 		[DebuggerStepThrough]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[return: NotNullIfNotNull("collection")]
-		public static IEnumerable<T> ThrowIfNullOrEmpty<T>(this IEnumerable<T>? collection, string? paramName = null, string? message = null)
+		[return: NotNullIfNotNull(nameof(collection))]
+		public static IEnumerable<T> ThrowIfNullOrEmpty<T>([NotNull] this IEnumerable<T>? collection, 
+														   [CallerArgumentExpression(nameof(collection))] string? paramName = null, string? message = null)
 		{
 			if (collection == null)
 			{
@@ -66,11 +68,12 @@ namespace CoreCompatibilyzer.Utils.Common
 		/// <returns/>
 		[DebuggerStepThrough]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		[return: NotNullIfNotNull("str")]
-		public static string ThrowIfNullOrWhiteSpace(this string? str, string? paramName = null, string? message = null)
+		[return: NotNullIfNotNull(nameof(str))]
+		public static string ThrowIfNullOrWhiteSpace([NotNull] this string? str, 
+													[CallerArgumentExpression(nameof(str))] string? paramName = null, string? message = null)
 		{
-			if (!string.IsNullOrWhiteSpace(str))
-				return str!;
+			if (!str.IsNullOrWhiteSpace())
+				return str;
 
 			throw str == null
 				? NewArgumentNullException(paramName, message)

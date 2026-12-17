@@ -38,7 +38,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 
 		private static IEnumerable<ITypeSymbol> GetBaseTypesImplementation(this ITypeSymbol type, bool includeThis)
 		{
-			type.ThrowIfNull(nameof(type));
+			type.ThrowIfNull();
 
 			if (type is ITypeParameterSymbol typeParameter)
 			{
@@ -67,7 +67,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 
 		public static IEnumerable<INamedTypeSymbol> GetFlattenedNestedTypes(this ITypeSymbol type, CancellationToken cancellationToken)
 		{
-			type.ThrowIfNull(nameof(type));
+			type.ThrowIfNull();
 			cancellationToken.ThrowIfCancellationRequested();
 			return type.GetFlattenedNestedTypesImplementation(shouldWalkThroughNestedTypesPredicate: null, cancellationToken);			
 		}
@@ -75,9 +75,9 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 		public static IEnumerable<INamedTypeSymbol> GetFlattenedNestedTypes(this ITypeSymbol type, Func<ITypeSymbol, bool>? shouldWalkThroughNestedTypesPredicate, 
 																			CancellationToken cancellationToken)
 		{
-			type.ThrowIfNull(nameof(type));
+			type.ThrowIfNull();
 			cancellationToken.ThrowIfCancellationRequested();
-			shouldWalkThroughNestedTypesPredicate.ThrowIfNull(nameof(shouldWalkThroughNestedTypesPredicate));
+			shouldWalkThroughNestedTypesPredicate.ThrowIfNull();
 
 			return type.GetFlattenedNestedTypesImplementation(shouldWalkThroughNestedTypesPredicate, cancellationToken);
 		}
@@ -140,7 +140,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 
 		public static INamedTypeSymbol? TopMostContainingType(this ISymbol type)
 		{
-			INamedTypeSymbol current = type.ThrowIfNull(nameof(type)).ContainingType;
+			INamedTypeSymbol current = type.ThrowIfNull().ContainingType;
 
 			while (current != null)
 			{
@@ -183,8 +183,8 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 		/// <returns/>
 		public static bool InheritsFromOrEquals(this ITypeSymbol type, ITypeSymbol baseType, bool includeInterfaces)
 		{
-			type.ThrowIfNull(nameof(type));
-			baseType.ThrowIfNull(nameof(baseType));
+			type.ThrowIfNull();
+			baseType.ThrowIfNull();
 
 			var typeList = type.GetBaseTypesAndThis();
 
@@ -202,8 +202,8 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 
 		public static bool InheritsFromOrEqualsGeneric(this ITypeSymbol type, ITypeSymbol baseType, bool includeInterfaces)
 		{
-			type.ThrowIfNull(nameof(type));
-			baseType.ThrowIfNull(nameof(baseType));
+			type.ThrowIfNull();
+			baseType.ThrowIfNull();
 
 			var typeList = type.GetBaseTypesAndThis();
 
@@ -216,8 +216,8 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 
 		public static bool InheritsFrom(this ITypeSymbol type, ITypeSymbol baseType, bool includeInterfaces = false)
 		{
-			type.ThrowIfNull(nameof(type));
-			baseType.ThrowIfNull(nameof(baseType));
+			type.ThrowIfNull();
+			baseType.ThrowIfNull();
 
 			IEnumerable<ITypeSymbol> baseTypes = type.GetBaseTypes();
 
@@ -232,8 +232,8 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static bool ImplementsInterface(this ITypeSymbol type, ITypeSymbol interfaceType)
 		{
-			type.ThrowIfNull(nameof(type));
-			interfaceType.ThrowIfNull(nameof(interfaceType));
+			type.ThrowIfNull();
+			interfaceType.ThrowIfNull();
 
 			if (interfaceType.TypeKind != TypeKind.Interface)
 			{
@@ -252,8 +252,8 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static bool InheritsFrom(this ITypeSymbol symbol, string baseType)
 		{
-			symbol.ThrowIfNull(nameof(symbol));
-			baseType.ThrowIfNullOrWhiteSpace(nameof(baseType));
+			symbol.ThrowIfNull();
+			baseType.ThrowIfNullOrWhiteSpace();
 
 			return symbol.GetBaseTypesAndThis()
 						 .Any(t => t.Name == baseType);
@@ -316,7 +316,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 		/// <returns/>
 		public static IEnumerable<ITypeSymbol> GetAllConstraintTypes(this ITypeParameterSymbol typeParameterSymbol, bool includeInterfaces = true)
 		{
-			typeParameterSymbol.ThrowIfNull(nameof(typeParameterSymbol));
+			typeParameterSymbol.ThrowIfNull();
 			
 			var constraintTypes = includeInterfaces
 				? GetAllConstraintTypesImplementation(typeParameterSymbol)
@@ -363,8 +363,8 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 		/// </returns>
 		public static int? GetInheritanceDepth(this ITypeSymbol type, ITypeSymbol baseType)
 		{
-			type.ThrowIfNull(nameof(type));
-			baseType.ThrowIfNull(nameof(type));
+			type.ThrowIfNull();
+			baseType.ThrowIfNull();
 
 			ITypeSymbol? current = type;
 			int depth = 0;
@@ -387,7 +387,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static IEnumerable<AttributeData> GetAllAttributesApplicationsDefinedOnThisAndBaseTypes(this ITypeSymbol typeSymbol)
 		{
-			typeSymbol.ThrowIfNull(nameof(typeSymbol));
+			typeSymbol.ThrowIfNull();
 			return typeSymbol.GetBaseTypesAndThis()
 							 .SelectMany(t => t.GetAttributes());
 		}
@@ -447,7 +447,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 		internal static IEnumerable<(ConstructorDeclarationSyntax Node, IMethodSymbol Symbol)> GetDeclaredInstanceConstructors(
 			this INamedTypeSymbol typeSymbol, CancellationToken cancellation = default)
 		{
-			typeSymbol.ThrowIfNull(nameof(typeSymbol));
+			typeSymbol.ThrowIfNull();
 
 			List<(ConstructorDeclarationSyntax, IMethodSymbol)> initializers = new List<(ConstructorDeclarationSyntax, IMethodSymbol)>();
 
@@ -478,7 +478,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 		/// returns an empty ImmutableArray. Never returns Null.</returns>
 		public static IEnumerable<IMethodSymbol> GetMethods(this ITypeSymbol type)
 		{
-			var members = type.ThrowIfNull(nameof(type)).GetMembers();
+			var members = type.ThrowIfNull().GetMembers();
 
 			return members.IsDefaultOrEmpty
 				? Enumerable.Empty<IMethodSymbol>()
@@ -492,7 +492,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 		/// no methods with this name, returns an empty ImmutableArray. Never returns Null.</returns>
 		public static IEnumerable<IMethodSymbol> GetMethods(this ITypeSymbol type, string methodName)
 		{
-			var members = type.ThrowIfNull(nameof(type)).GetMembers(methodName);
+			var members = type.ThrowIfNull().GetMembers(methodName);
 
 			return members.IsDefaultOrEmpty
 				? Enumerable.Empty<IMethodSymbol>()
@@ -506,7 +506,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 		/// <returns/>
 		public static string GetSimplifiedName(this ITypeSymbol type)
 		{
-			type.ThrowIfNull(nameof(type));
+			type.ThrowIfNull();
 
 			switch (type.SpecialType)
 			{

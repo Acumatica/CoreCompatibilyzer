@@ -21,8 +21,8 @@ namespace CoreCompatibilyzer.ApiData.Model
 
 		public ApiSearchResult(Api closestBannedApi, Api apiFoundInDB, string closestBannedApiSymbolName, string apiFoundInDbSymbolName)
 		{
-			ClosestBannedApi 		   = closestBannedApi.ThrowIfNull(nameof(closestBannedApi));
-			ApiFoundInDB 			   = apiFoundInDB.ThrowIfNull(nameof(apiFoundInDB));
+			ClosestBannedApi 		   = closestBannedApi.ThrowIfNull();
+			ApiFoundInDB 			   = apiFoundInDB.ThrowIfNull();
 			ClosestBannedApiSymbolName = closestBannedApiSymbolName.ThrowIfNullOrWhiteSpace();
 			ApiFoundInDbSymbolName 	   = apiFoundInDbSymbolName.ThrowIfNullOrWhiteSpace();
 		}

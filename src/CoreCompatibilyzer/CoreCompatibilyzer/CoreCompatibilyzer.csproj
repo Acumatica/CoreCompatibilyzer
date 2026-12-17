@@ -6,7 +6,7 @@
 
 		<!-- Avoid ID conflicts with the package project. -->
 		<PackageId>*$(MSBuildProjectFile)*</PackageId>
-		<LangVersion>11.0</LangVersion>
+		<LangVersion>13.0</LangVersion>
 		<Nullable>enable</Nullable>
 		<EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
 		<Description>The static analyzer for .Net Core 2.1 compatibility</Description>
@@ -17,8 +17,9 @@
 		<AssemblyTitle>CoreCompatibilyzer</AssemblyTitle>
 		<AssemblyName>CoreCompatibilyzer</AssemblyName>
 		<Company>Acumatica</Company>
-		<Copyright>Copyright © 2025 Acumatica, Inc.</Copyright>
-		<Version>1.1.1.0</Version>
+		<Authors>$(Company)</Authors>
+		<Copyright>Copyright © $([System.DateTime]::Now.Year) $(Company)</Copyright>
+		<Version>1.2.0.0</Version>
 	</PropertyGroup>
 	
 	<ItemGroup>
@@ -33,13 +34,13 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="3.11.0">
+		<PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
-		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" />
-		<PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.14.0" />
-		<PackageReference Include="PolySharp" Version="1.13.2">
+		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" />
+		<PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.13.0" />
+		<PackageReference Include="PolySharp" Version="1.17.1">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
