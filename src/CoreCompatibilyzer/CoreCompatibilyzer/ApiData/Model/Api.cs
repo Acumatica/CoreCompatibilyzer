@@ -276,7 +276,7 @@ namespace CoreCompatibilyzer.ApiData.Model
 		public override bool Equals(object obj) => obj is Api api && Equals(api);
 
 		public bool Equals(Api other) => 
-			string.Equals(DocID, other.DocID) && ExtraInfo == other.ExtraInfo;
+			other != null && string.Equals(DocID, other.DocID) && ExtraInfo == other.ExtraInfo;
 
 		public override string ToString() => 
 			ExtraInfo == ApiExtraInfo.Obsolete
