@@ -10,6 +10,7 @@ using CoreCompatibilyzer.Utils.Roslyn.Syntax;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 {
@@ -76,7 +77,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 			}
 
 			// Try to match symbol with node based on arguments count heuristic
-			var argumentList = node.GetArgumentsList();
+			var argumentList = node.GetArgumentListFromNodeOrParentNode();
 
 			if (argumentList == null)
 				return symbolInfo.CandidateSymbols.FirstOrDefault();

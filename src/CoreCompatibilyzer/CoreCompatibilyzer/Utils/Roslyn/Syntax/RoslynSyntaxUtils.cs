@@ -307,14 +307,35 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Syntax
 			return SyntaxFactory.Comment(comment);
 		}
 
+		public static BaseArgumentListSyntax? GetArgumentListFromNodeOrParentNode(this SyntaxNode node)
+		{
+			if (node == null)
+				return null;
+
+			var parentNode = node.Parent;
+			var callSite = parentNode switch
+			{
+				MemberAccessExpressionSyntax memberAccess when memberAccess.Name 	== node => memberAccess,
+				MemberBindingExpressionSyntax memberBinding when memberBinding.Name == node => memberBinding,
+				_ 																			=> node
+			};
+
+			var argumentList = callSite.GetArgumentsList();
+			argumentList ??= parentNode is InvocationExpressionSyntax invocation && invocation.Expression == callSite
+				? invocation.ArgumentList
+				: null;
+
+			return argumentList;
+		}
+
 		public static BaseArgumentListSyntax? GetArgumentsList(this SyntaxNode callSite) =>
 			callSite switch
 			{
-				InvocationExpressionSyntax invocation                           => invocation.ArgumentList,
-				ElementAccessExpressionSyntax elementAccess                     => elementAccess.ArgumentList,
-				ObjectCreationExpressionSyntax objectCreation                   => objectCreation.ArgumentList,
-				ElementBindingExpressionSyntax elementBinding                   => elementBinding.ArgumentList,
-				_                                                               => null
+				InvocationExpressionSyntax invocation 		  => invocation.ArgumentList,
+				ElementAccessExpressionSyntax elementAccess   => elementAccess.ArgumentList,
+				ObjectCreationExpressionSyntax objectCreation => objectCreation.ArgumentList,
+				ElementBindingExpressionSyntax elementBinding => elementBinding.ArgumentList,
+				_ 											  => null
 			};
 
 		public static string? GetDocTagName(this XmlNodeSyntax docTagNode) => docTagNode switch
