@@ -321,7 +321,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Syntax
 			};
 
 			var argumentList = callSite.GetArgumentsList();
-			argumentList ??= parentNode is InvocationExpressionSyntax invocation && invocation.Expression == callSite
+			argumentList ??= callSite.Parent is InvocationExpressionSyntax invocation && invocation.Expression == callSite
 				? invocation.ArgumentList
 				: null;
 
