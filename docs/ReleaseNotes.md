@@ -1,7 +1,33 @@
 # CoreCompatibilyzer Release Notes
 This document provides information about fixes, enhancements, and key features that are available in CoreCompatibilyzer.
 
-## CoreComparibilyzer 1.1.0 (Current): January 31, 2025
+## CoreComparibilyzer 1.2.0 (Current): December 17, 2026
+CoreCompatibilyzer 1.2.0 provides the bugfixes and platform updates described in this section, as well as the features described below for previous versions of CoreCompatibilyzer. 
+Most of the fixes in this release have been ported from the Acuminator banned API analyzer, which shares its analysis engine with CoreCompatibilyzer.
+
+### Code Fixes
+CoreComparibilyzer 1.2.0 contains the following code fixes:
+- The analysis of inherited APIs has been fixed. A type that derives from a banned API is now reported at every use of that type, not only at its declaration. **Because of this fix, 
+the analysis of an unchanged code source can report more APIs than in the previous version.**
+- File-scoped namespace declarations, such as `namespace MyCompany.MyProduct;`, are no longer reported as uses of the namespace they declare. Previously, the analysis results depended on 
+whether a namespace was declared in the file-scoped form or in the block-scoped form.
+- The analysis of calls that cannot be resolved to a single API has been fixed. When a call site is ambiguous, inaccessible, or cannot be resolved because of a missing reference, 
+CoreCompatibilyzer now selects the overload that matches the number of arguments at the call site instead of an arbitrary candidate. This affects mostly the analysis of code sources that do not compile, 
+which is a common scenario for the solutions that have not been migrated yet.
+- An empty line in the data files with banned APIs and allowed APIs no longer stops the analysis. Previously, a single empty line prevented CoreCompatibilyzer from reporting any API.
+- Diagnostics reported on generic names no longer lose their location in the source code.
+- The retrieval of the API data is now cancelled correctly when the analysis is cancelled.
+- A potential null dereference in the comparison of two APIs has been fixed.
+
+### Platform Updates
+CoreComparibilyzer 1.2.0 includes the following updates:
+- The console runner now targets .Net 10.
+- The Roslyn packages have been updated to version 5.13.0, and the C# language version has been increased to 13.0.
+- The console runner no longer uses MSBuildLocator to find MSBuild.
+- Vulnerable and deprecated NuGet packages have been removed or updated.
+
+
+## CoreComparibilyzer 1.1.0: January 31, 2025
 CoreCompatibilyzer 1.1.0 provides the new features and bugfixes described in this section, as well as the features described below for previous versions of CoreCompatibilyzer.
 
 ### New Features
