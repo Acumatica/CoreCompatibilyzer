@@ -34,8 +34,10 @@ namespace CoreCompatibilyzer.ApiData.Providers
 			{
 				cancellation.ThrowIfCancellationRequested();
 
-				Api api = ParseApiFromLine(rawDocID, lineNumber);
-				yield return api;
+				Api? api = ParseApiFromLine(rawDocID, lineNumber);
+
+				if (api != null)
+					yield return api;
 
 				lineNumber++;
 			}
@@ -49,8 +51,10 @@ namespace CoreCompatibilyzer.ApiData.Providers
 			{
 				cancellation.ThrowIfCancellationRequested();
 
-				Api api = ParseApiFromLine(rawDocID, lineNumber);
-				yield return api;
+				Api? api = ParseApiFromLine(rawDocID, lineNumber);
+
+				if (api != null)
+					yield return api;
 
 				lineNumber++;
 			}
