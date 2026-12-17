@@ -5,6 +5,14 @@ This document provides information about fixes, enhancements, and key features t
 CoreCompatibilyzer 1.2.0 provides the bugfixes and platform updates described in this section, as well as the features described below for previous versions of CoreCompatibilyzer. 
 Most of the fixes in this release have been ported from the Acuminator banned API analyzer, which shares its analysis engine with CoreCompatibilyzer.
 
+### Platform Updates and Breaking Changes
+CoreComparibilyzer 1.2.0 includes the following updates:
+- The console runner now targets .Net 10.
+- The console runner was renamed to `CoreCompatibilyzer.Runner` to indicate that the runner is not based on .Net Framework.
+- The Roslyn packages have been updated to version 5.13.0, and the C# language version has been increased to 13.0.
+- The console runner no longer uses MSBuildLocator to find MSBuild.
+- Vulnerable and deprecated NuGet packages have been removed or updated.
+
 ### Code Fixes
 CoreComparibilyzer 1.2.0 contains the following code fixes:
 - The analysis of inherited APIs has been fixed. A type that derives from a banned API is now reported at every use of that type, not only at its declaration. **Because of this fix, 
@@ -18,14 +26,6 @@ which is a common scenario for the solutions that have not been migrated yet.
 - Diagnostics reported on generic names no longer lose their location in the source code.
 - The retrieval of the API data is now cancelled correctly when the analysis is cancelled.
 - A potential null dereference in the comparison of two APIs has been fixed.
-
-### Platform Updates
-CoreComparibilyzer 1.2.0 includes the following updates:
-- The console runner now targets .Net 10.
-- The Roslyn packages have been updated to version 5.13.0, and the C# language version has been increased to 13.0.
-- The console runner no longer uses MSBuildLocator to find MSBuild.
-- Vulnerable and deprecated NuGet packages have been removed or updated.
-
 
 ## CoreComparibilyzer 1.1.0: January 31, 2025
 CoreCompatibilyzer 1.1.0 provides the new features and bugfixes described in this section, as well as the features described below for previous versions of CoreCompatibilyzer.
