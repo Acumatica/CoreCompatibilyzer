@@ -16,7 +16,7 @@ using CoreCompatibilyzer.Utils.Common;
 using Serilog;
 using Serilog.Events;
 
-namespace CoreCompatibilyzer.Runner.NetFramework
+namespace CoreCompatibilyzer.Runner
 {
     internal class Runner
 	{

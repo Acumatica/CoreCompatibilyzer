@@ -12,8 +12,8 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<AssemblyTitle>CoreCompatibilyzer.Runner.NetFramework</AssemblyTitle>
-		<AssemblyName>CoreCompatibilyzer.Runner.NetFramework</AssemblyName>
+		<AssemblyTitle>CoreCompatibilyzer.Runner</AssemblyTitle>
+		<AssemblyName>CoreCompatibilyzer.Runner</AssemblyName>
 		<Company>Acumatica</Company>
 		<Authors>$(Company)</Authors>
 		<Copyright>Copyright © $([System.DateTime]::Now.Year) $(Company)</Copyright>
