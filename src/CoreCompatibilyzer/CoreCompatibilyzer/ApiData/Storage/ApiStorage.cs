@@ -4,7 +4,6 @@ using System.Linq;
 using System.IO;
 using System.Reflection;
 using System.Threading;
-using System.Threading.Tasks;
 
 using CoreCompatibilyzer.ApiData.Providers;
 using CoreCompatibilyzer.Utils.Common;
@@ -22,7 +21,7 @@ namespace CoreCompatibilyzer.ApiData.Storage
 		private const string _whiteListFileRelativePath = @"ApiData\Data\WhiteList.txt";
 		private const string _whiteListAssemblyResourceName = @"ApiData.Data.WhiteList.txt";
 
-		private readonly SemaphoreSlim _initializationLock = new SemaphoreSlim(initialCount: 1, maxCount: 1);
+		private readonly object _initializationLock = new object();
         private volatile IApiStorage? _instance;
 
 		private readonly string? _dataFileRelativePath;
@@ -45,60 +44,20 @@ namespace CoreCompatibilyzer.ApiData.Storage
 			if (_instance != null)
 				return _instance;
 
-			_initializationLock.Wait();
-
-			try
+			lock (_initializationLock)
 			{
 				if (_instance == null)
-					_instance = GetStorageAsyncWithoutLocking(cancellation, customBannedApiDataProvider);
+					_instance = GetStorageWithoutLocking(cancellation, customBannedApiDataProvider);
 
 				return _instance;
 			}
-			finally
-			{
-				_initializationLock.Release();
-			}
 		}
 
-		private IApiStorage GetStorageAsyncWithoutLocking(CancellationToken cancellation, IApiDataProvider? customBannedApiDataProvider)
+		private IApiStorage GetStorageWithoutLocking(CancellationToken cancellation, IApiDataProvider? customBannedApiDataProvider)
 		{
 			var bannedApiDataProvider = customBannedApiDataProvider ?? GetDefaultDataProvider();
 			var bannedApis = bannedApiDataProvider.GetApiData(cancellation);
 
-			cancellation.ThrowIfCancellationRequested();
-
-			return bannedApis == null
-				? new DefaultApiStorage()
-				: new DefaultApiStorage(bannedApis);
-		}
-
-		public async Task<IApiStorage> GetStorageAsync(CancellationToken cancellation, IApiDataProvider? customBannedApiDataProvider = null)
-        {
-			cancellation.ThrowIfCancellationRequested();
-
-            if (_instance != null)
-                return _instance;
-
-			await _initializationLock.WaitAsync(cancellation).ConfigureAwait(false);
-
-			try
-			{
-				if (_instance == null)
-					_instance = await GetStorageAsyncWithoutLockingAsync(cancellation, customBannedApiDataProvider).ConfigureAwait(false);
-
-				return _instance;
-			}
-			finally
-			{
-				_initializationLock.Release();
-			}		
-		}
-
-        private async Task<IApiStorage> GetStorageAsyncWithoutLockingAsync(CancellationToken cancellation, IApiDataProvider? customBannedApiDataProvider)
-        {
-			var bannedApiDataProvider = customBannedApiDataProvider ?? GetDefaultDataProvider();
-
-			var bannedApis = await bannedApiDataProvider.GetApiDataAsync(cancellation).ConfigureAwait(false);
 			cancellation.ThrowIfCancellationRequested();
 
 			return bannedApis == null

@@ -50,16 +50,11 @@ namespace CoreCompatibilyzer.Runner.Analysis
 			_outputterFactory 	 = customOutputFactory ?? new ReportOutputterFactory();
 		}
 
-		public static async Task<SolutionCompatibilityAnalyzer> CreateAnalyzer(CancellationToken cancellationToken, 
-																			   IApiDataProvider? customBannedApiDataProvider = null)
+		public static SolutionCompatibilityAnalyzer CreateAnalyzer(CancellationToken cancellationToken,
+																   IApiDataProvider? customBannedApiDataProvider = null)
 		{
-			var bannedApiTask = ApiStorage.BannedApi.GetStorageAsync(cancellationToken, customBannedApiDataProvider);
-			var whiteListTask = ApiStorage.WhiteList.GetStorageAsync(cancellationToken, customBannedApiDataProvider);
-
-			var bannedApiAndWhiteList = await Task.WhenAll(bannedApiTask, whiteListTask).ConfigureAwait(false);
-
-			IApiStorage bannedApiStorage = bannedApiAndWhiteList[0];
-			IApiStorage whiteListStorage = bannedApiAndWhiteList[1];
+			IApiStorage bannedApiStorage = ApiStorage.BannedApi.GetStorage(cancellationToken, customBannedApiDataProvider);
+			IApiStorage whiteListStorage = ApiStorage.WhiteList.GetStorage(cancellationToken, customBannedApiDataProvider);
 			var diagnosticAnalyzers		 = CollectAnalyzers();
 
 			return new SolutionCompatibilityAnalyzer(bannedApiStorage, whiteListStorage, diagnosticAnalyzers);
@@ -74,7 +69,7 @@ namespace CoreCompatibilyzer.Runner.Analysis
 			return analyzers;
 		}
 
-		public async Task<RunResult> AnalyseSolution(Solution solution, AppAnalysisContext analysisContext, CancellationToken cancellationToken)
+		public async Task<RunResult> AnalyzeSolution(Solution solution, AppAnalysisContext analysisContext, CancellationToken cancellationToken)
 		{
 			RunResult solutionValidationResult = RunResult.Success;
 			var projectsToValidate = analysisContext.CodeSource.GetProjectsForValidation(solution)
@@ -94,7 +89,7 @@ namespace CoreCompatibilyzer.Runner.Analysis
 
 					if (cancellationToken.IsCancellationRequested)
 					{
-						Log.Information("Finished validation of the project \"{ProjectName}\". Project valudation result: {Result}.",
+						Log.Information("Finished validation of the project \"{ProjectName}\". Project validation result: {Result}.",
 										project.Name, RunResult.Cancelled);
 						solutionValidationResult = solutionValidationResult.Combine(RunResult.Cancelled);
 						return solutionValidationResult;
@@ -116,7 +111,7 @@ namespace CoreCompatibilyzer.Runner.Analysis
 						usedApis = usedApis.Concat(projectAnalysisData.UsedDistinctApis);
 					}
 
-					Log.Information("Finished validation of the project \"{ProjectName}\". Project valudation result: {Result}.",
+					Log.Information("Finished validation of the project \"{ProjectName}\". Project validation result: {Result}.",
 									project.Name, projectValidationResult);
 				}
 

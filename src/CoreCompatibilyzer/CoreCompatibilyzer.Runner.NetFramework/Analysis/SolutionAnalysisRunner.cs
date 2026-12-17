@@ -73,11 +73,10 @@ internal class SolutionAnalysisRunner
 		Log.Debug("Count of loaded projects: {ProjectsCount}.", solution.ProjectIds.Count);
 
 		Log.Information("Load banned API data and initialize analyzers");
-		var solutionCompatibilityAnalyzer = await SolutionCompatibilityAnalyzer.CreateAnalyzer(cancellationToken)
-																				.ConfigureAwait(false);
+		var solutionCompatibilityAnalyzer = SolutionCompatibilityAnalyzer.CreateAnalyzer(cancellationToken);
 		Log.Information("Start validating the solution.");
 
-		RunResult validationResult = await solutionCompatibilityAnalyzer.AnalyseSolution(solution, analysisContext, cancellationToken);
+		RunResult validationResult = await solutionCompatibilityAnalyzer.AnalyzeSolution(solution, analysisContext, cancellationToken);
 			
 		Log.Information("Successfully finished validating the solution.");
 		return validationResult;
