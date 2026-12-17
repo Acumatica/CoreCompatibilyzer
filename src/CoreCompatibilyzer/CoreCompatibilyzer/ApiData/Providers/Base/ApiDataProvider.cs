@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 
 using CoreCompatibilyzer.ApiData.Model;
+using CoreCompatibilyzer.Utils.Common;
 
 namespace CoreCompatibilyzer.ApiData.Providers
 {
@@ -64,15 +65,20 @@ namespace CoreCompatibilyzer.ApiData.Providers
 			{
 				cancellation.ThrowIfCancellationRequested();
 
-				Api api = ParseApiFromLine(rawDocID, lineNumber);
-				yield return api;
+				Api? api = ParseApiFromLine(rawDocID, lineNumber);
+
+				if (api != null)
+					yield return api;
 
 				lineNumber++;
 			}
 		}
 
-		protected virtual Api ParseApiFromLine(string rawDocID, int lineNumber)
+		protected virtual Api? ParseApiFromLine(string rawDocID, int lineNumber)
 		{
+			if (rawDocID.IsNullOrWhiteSpace())
+				return null;
+
 			try
 			{
 				return new Api(rawDocID);
