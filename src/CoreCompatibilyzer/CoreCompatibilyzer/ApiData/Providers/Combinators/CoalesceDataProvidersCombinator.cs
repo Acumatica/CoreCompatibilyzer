@@ -25,7 +25,7 @@ namespace CoreCompatibilyzer.ApiData.Providers
 
 		public DataProvidersCoalesceCombinator(IEnumerable<IApiDataProvider> providers)
         {
-			_providers = providers.ThrowIfNull(nameof(providers));
+			_providers = providers.ThrowIfNull();
         }
 
 		/// <inheritdoc/>

@@ -31,8 +31,8 @@ namespace CoreCompatibilyzer.Utils.Common
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void ForEach<T>(this IEnumerable<T> source, Action<T?> action)
 		{
-			source.ThrowIfNull(nameof(source));
-			action.ThrowIfNull(nameof(action));
+			source.ThrowIfNull();
+			action.ThrowIfNull();
 
 			// perf optimization. try to not use enumerator if possible
 			switch (source)
@@ -79,7 +79,7 @@ namespace CoreCompatibilyzer.Utils.Common
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static HashSet<T> ToHashSet<T>(this IEnumerable<T> source, IEqualityComparer<T>? comparer = null)
 		{
-			source.ThrowIfNull(nameof(source));
+			source.ThrowIfNull();
 			return comparer != null
 				? new HashSet<T>(source, comparer)
 				: new HashSet<T>(source);
@@ -167,7 +167,7 @@ namespace CoreCompatibilyzer.Utils.Common
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static IEnumerable<SyntaxToken> Where(this SyntaxTokenList source, Func<SyntaxToken, bool> predicate)
 		{
-			predicate.ThrowIfNull(nameof(predicate));
+			predicate.ThrowIfNull();
 			return WhereForSyntaxTokenListImplementation();
 
 			IEnumerable<SyntaxToken> WhereForSyntaxTokenListImplementation()
@@ -194,7 +194,7 @@ namespace CoreCompatibilyzer.Utils.Common
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static SyntaxToken FirstOrDefault(this SyntaxTokenList source, Func<SyntaxToken, bool> predicate)
 		{
-			predicate.ThrowIfNull(nameof(predicate));
+			predicate.ThrowIfNull();
 
 			for (int i = 0; i < source.Count; i++)
 			{
@@ -219,7 +219,7 @@ namespace CoreCompatibilyzer.Utils.Common
 		public static IEnumerable<TNode> Where<TNode>(this SyntaxList<TNode> source, Func<TNode, bool> predicate)
 		where TNode : SyntaxNode
 		{
-			predicate.ThrowIfNull(nameof(predicate));
+			predicate.ThrowIfNull();
 			return WhereForStructListImplementation();
 
 			IEnumerable<TNode> WhereForStructListImplementation()
@@ -247,7 +247,7 @@ namespace CoreCompatibilyzer.Utils.Common
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static IEnumerable<TResult> Select<TResult>(this SyntaxTriviaList triviaList, Func<SyntaxTrivia, TResult> selector)
 		{
-			selector.ThrowIfNull(nameof(selector));
+			selector.ThrowIfNull();
 			return SelectForStructListImplementation();
 
 			IEnumerable<TResult> SelectForStructListImplementation()
@@ -272,7 +272,7 @@ namespace CoreCompatibilyzer.Utils.Common
 		public static IEnumerable<TCollectionItem> SelectMany<TCollectionHolder, TCollectionItem>(this ImmutableArray<TCollectionHolder> array, 
 																								  Func<TCollectionHolder, IEnumerable<TCollectionItem>> selector)
 		{
-			selector.ThrowIfNull(nameof(selector));
+			selector.ThrowIfNull();
 			return GeneratorMethod();
 
 
@@ -322,8 +322,8 @@ namespace CoreCompatibilyzer.Utils.Common
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void AddRange<T>(this HashSet<T> hashset, IEnumerable<T> items)
 		{
-			hashset.ThrowIfNull(nameof(hashset));
-			items.ThrowIfNull(nameof(items));
+			hashset.ThrowIfNull();
+			items.ThrowIfNull();
 
 			foreach (var item in items)
 				hashset.Add(item);
@@ -332,7 +332,7 @@ namespace CoreCompatibilyzer.Utils.Common
 		[DebuggerStepThrough]
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static bool IsEmpty<T>(this IEnumerable<T> source) =>
-			source.ThrowIfNull(nameof(source)) switch
+			source.ThrowIfNull() switch
 			{
 				IReadOnlyCollection<T> readOnlyCollection => readOnlyCollection.Count == 0,
 				ICollection<T> genericCollection => genericCollection.Count == 0,
@@ -361,8 +361,8 @@ namespace CoreCompatibilyzer.Utils.Common
 
 		public static bool Contains<T>(this IEnumerable<T> sequence, Func<T?, bool> predicate)
 		{
-			sequence.ThrowIfNull(nameof(sequence));
-			predicate.ThrowIfNull(nameof(predicate));
+			sequence.ThrowIfNull();
+			predicate.ThrowIfNull();
 
 			return sequence.Any(predicate);
 		}
@@ -394,7 +394,7 @@ namespace CoreCompatibilyzer.Utils.Common
 		[DebuggerStepThrough]
 		public static int FindIndex<T>(this ImmutableArray<T> source, int startInclusive, int endExclusive, Func<T, bool> condition)
 		{
-			condition.ThrowIfNull(nameof(condition));
+			condition.ThrowIfNull();
 
 			if (startInclusive < 0 || startInclusive >= source.Length)
 				throw new ArgumentOutOfRangeException(nameof(startInclusive));
@@ -421,7 +421,7 @@ namespace CoreCompatibilyzer.Utils.Common
 		[DebuggerStepThrough]
 		public static ImmutableArray<T> ToImmutableArray<T>(this IReadOnlyCollection<T> source)
 		{
-			source.ThrowIfNull(nameof(source));
+			source.ThrowIfNull();
 
 			if (source.Count == 0)
 				return ImmutableArray<T>.Empty;
@@ -452,7 +452,7 @@ namespace CoreCompatibilyzer.Utils.Common
 		public static int FindIndex<TNode>(this SeparatedSyntaxList<TNode> source, int startInclusive, int endExclusive, Func<TNode, bool> condition)
 		where TNode : SyntaxNode
 		{
-			condition.ThrowIfNull(nameof(condition));
+			condition.ThrowIfNull();
 
 			if (startInclusive < 0 || startInclusive >= source.Count)
 				throw new ArgumentOutOfRangeException(nameof(startInclusive));
@@ -472,7 +472,7 @@ namespace CoreCompatibilyzer.Utils.Common
 		public static bool All<TNode>(this SeparatedSyntaxList<TNode> source, Func<TNode, bool> condition)
 		where TNode : SyntaxNode
 		{
-			condition.ThrowIfNull(nameof(condition));
+			condition.ThrowIfNull();
 
 			for (int i = 0; i < source.Count; i++)
 			{
@@ -487,7 +487,7 @@ namespace CoreCompatibilyzer.Utils.Common
 		public static bool Any<TNode>(this SeparatedSyntaxList<TNode> source, Func<TNode, bool> condition)
 		where TNode : SyntaxNode
 		{
-			condition.ThrowIfNull(nameof(condition));
+			condition.ThrowIfNull();
 
 			for (int i = 0; i < source.Count; i++)
 			{

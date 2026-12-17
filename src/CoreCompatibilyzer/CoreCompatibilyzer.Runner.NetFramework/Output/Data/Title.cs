@@ -17,7 +17,7 @@ namespace CoreCompatibilyzer.Runner.Output.Data
 
         public Title(string text, TitleKind titleKind)
         {
-			Text = text.ThrowIfNullOrWhiteSpace(nameof(text));
+			Text = text.ThrowIfNullOrWhiteSpace();
 			Kind = titleKind;
         }
 

@@ -24,12 +24,12 @@ namespace CoreCompatibilyzer.StaticAnalysis.ApiInfoRetrievers
 
 		public ApiInfoRetrieverWithWeakCache(IApiInfoRetriever innerApiInfoRetriever)
         {
-			_innerApiInfoRetriever = innerApiInfoRetriever.ThrowIfNull(nameof(innerApiInfoRetriever));
+			_innerApiInfoRetriever = innerApiInfoRetriever.ThrowIfNull();
         }
 
 		public ApiSearchResult? GetInfoForApi(ISymbol apiSymbol)
 		{
-			apiSymbol.ThrowIfNull(nameof(apiSymbol));
+			apiSymbol.ThrowIfNull();
 
 			if (_weakCache.TryGetValue(apiSymbol, out CacheEntry cacheEntry))
 				return cacheEntry.Value;

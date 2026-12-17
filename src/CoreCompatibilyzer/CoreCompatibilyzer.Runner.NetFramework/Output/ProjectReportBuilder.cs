@@ -19,8 +19,8 @@ namespace CoreCompatibilyzer.Runner.Output
 	{
 		public ProjectReport BuildReport(DiagnosticsWithBannedApis diagnosticsWithApis, AppAnalysisContext analysisContext, Project project, CancellationToken cancellation)
 		{
-			diagnosticsWithApis.ThrowIfNull(nameof(diagnosticsWithApis));
-			project.ThrowIfNull(nameof(project));
+			diagnosticsWithApis.ThrowIfNull();
+			project.ThrowIfNull();
 
 			cancellation.ThrowIfCancellationRequested();
 

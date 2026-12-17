@@ -22,7 +22,7 @@ namespace CoreCompatibilyzer.Runner.Output.PlainText
 
 		public PlainTextReportOutputterFile(string outputFile)
 		{
-			outputFile.ThrowIfNullOrWhiteSpace(nameof(outputFile));
+			outputFile.ThrowIfNullOrWhiteSpace();
 
 			DeleteExistingFile(outputFile);
 			_streamWriter = GetStreamWriter(outputFile);

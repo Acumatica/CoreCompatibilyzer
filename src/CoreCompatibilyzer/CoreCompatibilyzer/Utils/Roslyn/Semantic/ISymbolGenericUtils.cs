@@ -17,7 +17,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 	public static class ISymbolGenericUtils
 	{
 		public static bool IsReadOnly(this ISymbol symbol) =>
-			symbol.ThrowIfNull(nameof(symbol)) switch
+			symbol.ThrowIfNull() switch
 			{
 				IFieldSymbol field 		 => field.IsReadOnly,
 				IPropertySymbol property => property.IsReadOnly,
@@ -34,11 +34,11 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 		/// </returns>
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static bool IsExplicitlyDeclared(this ISymbol symbol) =>
-			!symbol.ThrowIfNull(nameof(symbol)).IsImplicitlyDeclared && symbol.CanBeReferencedByName;
+			!symbol.ThrowIfNull().IsImplicitlyDeclared && symbol.CanBeReferencedByName;
 
 		public static bool IsDeclaredInType(this ISymbol symbol, ITypeSymbol? type)
 		{
-			symbol.ThrowIfNull(nameof(symbol));
+			symbol.ThrowIfNull();
 		
 			if (type == null || symbol.ContainingType == null)
 				return false;
@@ -61,8 +61,8 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 												 bool checkForDerivedAttributes = true)
 		where TSymbol : class, ISymbol
 		{
-			symbol.ThrowIfNull(nameof(symbol));
-			attributeType.ThrowIfNull(nameof(attributeType));
+			symbol.ThrowIfNull();
+			attributeType.ThrowIfNull();
 
 			Func<TSymbol, bool> attributeCheck = checkForDerivedAttributes
 				? HasDerivedAttribute
@@ -99,7 +99,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 		public static IEnumerable<TSymbol> GetOverriddenAndThis<TSymbol>(this TSymbol symbol)
 		where TSymbol : class, ISymbol
 		{
-			if (symbol.ThrowIfNull(nameof(symbol)).IsOverride)
+			if (symbol.ThrowIfNull().IsOverride)
 				return GetOverriddenImpl(symbol, includeThis: true);
 			else
 				return new[] { symbol };
@@ -115,7 +115,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Semantic
 		public static IEnumerable<TSymbol> GetOverridden<TSymbol>(this TSymbol symbol)
 		where TSymbol : class, ISymbol
 		{
-			if (symbol.ThrowIfNull(nameof(symbol)).IsOverride)
+			if (symbol.ThrowIfNull().IsOverride)
 				return GetOverriddenImpl(symbol, includeThis: false);
 			else
 				return Enumerable.Empty<TSymbol>();

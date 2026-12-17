@@ -34,9 +34,9 @@ namespace CoreCompatibilyzer.Runner.Output.Data
 
         public DiagnosticsWithBannedApis(IEnumerable<Diagnostic> diagnostics, AppAnalysisContext analysisContext)
         {
-			analysisContext.ThrowIfNull(nameof(analysisContext));
+			analysisContext.ThrowIfNull();
 
-			var diagnosticsWithApisLookup = diagnostics.ThrowIfNull(nameof(diagnostics))
+			var diagnosticsWithApisLookup = diagnostics.ThrowIfNull()
 													   .Select(diagnostic => (Diagnostic: diagnostic, BannedApi: GetBannedApiFromDiagnostic(diagnostic)))
 													   .ToLookup(d => d.BannedApi != null);
 
@@ -56,8 +56,8 @@ namespace CoreCompatibilyzer.Runner.Output.Data
 
 		internal DiagnosticsWithBannedApis(IEnumerable<(Diagnostic Diagnostic, Api? BannedApi)> diagnosticsWithApis, AppAnalysisContext analysisContext)
 		{
-			analysisContext.ThrowIfNull(nameof(analysisContext));
-			diagnosticsWithApis.ThrowIfNull(nameof(diagnosticsWithApis));
+			analysisContext.ThrowIfNull();
+			diagnosticsWithApis.ThrowIfNull();
 
 			int? estimatedCapacity = (diagnosticsWithApis as IReadOnlyCollection<(Diagnostic Diagnostic, Api BannedApi)>)?.Count;
 			IEnumerable<(Diagnostic Diagnostic, Api BannedApi)> diagnosticsWithSuccessfullyReadApisQuery = diagnosticsWithApis.Where(d => d.BannedApi != null)!;

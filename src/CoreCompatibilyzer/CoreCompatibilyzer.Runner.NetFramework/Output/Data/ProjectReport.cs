@@ -19,7 +19,7 @@ namespace CoreCompatibilyzer.Runner.Output.Data
 
         public ProjectReport(string projectName)
         {
-            ProjectName = projectName.ThrowIfNullOrWhiteSpace(nameof(projectName));
+            ProjectName = projectName.ThrowIfNullOrWhiteSpace();
         }
 
 		public bool IsEmptyReport() => ReportDetails == null ||

@@ -37,7 +37,7 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 
 		public DotNetRuntime? GetRuntimeVersion(Compilation compilation)
 		{
-			compilation.ThrowIfNull(nameof(compilation));
+			compilation.ThrowIfNull();
 
 			var targetFrameworkAttribute = compilation.GetTypeByMetadataName(TypeNames.TargetFrameworkAttribute);
 

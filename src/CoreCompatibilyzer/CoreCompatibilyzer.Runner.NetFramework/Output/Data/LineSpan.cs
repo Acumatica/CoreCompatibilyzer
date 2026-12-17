@@ -13,7 +13,7 @@ namespace CoreCompatibilyzer.Runner.Output.Data
 
         public LineSpan(string text)
         {
-			Text = text.ThrowIfNullOrWhiteSpace(nameof(text));
+			Text = text.ThrowIfNullOrWhiteSpace();
         }
 
 		public override bool Equals(object obj) =>

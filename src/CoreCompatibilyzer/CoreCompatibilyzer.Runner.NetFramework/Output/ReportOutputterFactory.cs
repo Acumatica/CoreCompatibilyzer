@@ -18,7 +18,7 @@ namespace CoreCompatibilyzer.Runner.Output
 	{
 		public IReportOutputter CreateOutputter(AppAnalysisContext analysisContext)
 		{
-			analysisContext.ThrowIfNull(nameof(analysisContext));
+			analysisContext.ThrowIfNull();
 
 			if (analysisContext.OutputFormat == OutputFormat.PlainText)
 			{

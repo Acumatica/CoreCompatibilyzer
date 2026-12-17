@@ -30,7 +30,7 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 
 		public DotNetRuntime? GetDotNetRuntimeVersion(Compilation compilation)
 		{
-			compilation.ThrowIfNull(nameof(compilation));
+			compilation.ThrowIfNull();
 
 			AssemblyIdentity identity = compilation.Assembly.Identity;
 

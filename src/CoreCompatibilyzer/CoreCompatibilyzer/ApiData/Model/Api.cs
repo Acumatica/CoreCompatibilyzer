@@ -41,7 +41,7 @@ namespace CoreCompatibilyzer.ApiData.Model
 
 		internal Api(ISymbol apiSymbol, ApiExtraInfo apiExtraInfo)
 		{
-			Kind	   = apiSymbol.ThrowIfNull(nameof(apiSymbol)).GetApiKind();
+			Kind	   = apiSymbol.ThrowIfNull().GetApiKind();
 			ExtraInfo  = apiExtraInfo;
 			DocID	   = apiSymbol.GetDocumentationCommentId().NullIfWhiteSpace() ??
 						 throw new InvalidOperationException($"Failed to get Doc ID for symbol {apiSymbol.ToString()}");
@@ -133,7 +133,7 @@ namespace CoreCompatibilyzer.ApiData.Model
 
 		public Api(string rawApiData)
 		{
-			RawApiData = rawApiData.ThrowIfNullOrWhiteSpace(nameof(rawApiData)).Trim();
+			RawApiData = rawApiData.ThrowIfNullOrWhiteSpace().Trim();
 
 			if (RawApiData.Length < NameOffset)
 				throw InvalidInputStringFormatException(RawApiData);

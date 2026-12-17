@@ -93,7 +93,7 @@ namespace CoreCompatibilyzer.StaticAnalysis
 				Cancellation.ThrowIfCancellationRequested();
 
 				if (usingDirectiveNode.Name == null ||
-					SemanticModel.GetSymbolOrFirstCandidate(usingDirectiveNode.Name, Cancellation) is not ISymbol typeOrNamespaceSymbol)
+					SemanticModel.GetSymbolOrBestCandidate(usingDirectiveNode.Name, Cancellation) is not ISymbol typeOrNamespaceSymbol)
 				{
 					return;
 				}
@@ -148,7 +148,7 @@ namespace CoreCompatibilyzer.StaticAnalysis
 			{
 				Cancellation.ThrowIfCancellationRequested();
 
-				if (SemanticModel.GetSymbolOrFirstCandidate(genericNameNode, Cancellation) is not ISymbol symbol)
+				if (SemanticModel.GetSymbolOrBestCandidate(genericNameNode, Cancellation) is not ISymbol symbol)
 				{
 					Cancellation.ThrowIfCancellationRequested();
 					base.VisitGenericName(genericNameNode);
@@ -215,8 +215,8 @@ namespace CoreCompatibilyzer.StaticAnalysis
 			{
 				Cancellation.ThrowIfCancellationRequested();
 
-				ISymbol? accessedMember = SemanticModel.GetSymbolOrFirstCandidate(wholeAccessExpression, Cancellation);
-				accessedMember ??= SemanticModel.GetSymbolOrFirstCandidate(accessMemberExpression, Cancellation);
+				ISymbol? accessedMember = SemanticModel.GetSymbolOrBestCandidate(wholeAccessExpression, Cancellation);
+				accessedMember ??= SemanticModel.GetSymbolOrBestCandidate(accessMemberExpression, Cancellation);
 
 				if (accessedMember == null)
 					return true;
@@ -227,7 +227,7 @@ namespace CoreCompatibilyzer.StaticAnalysis
 					return false;
 
 				expressionBeingAccessed = UnwrapAccessExpressionFromArrayAccess(expressionBeingAccessed);
-				var symbolBeingAccessed = SemanticModel.GetSymbolOrFirstCandidate(expressionBeingAccessed, Cancellation);
+				var symbolBeingAccessed = SemanticModel.GetSymbolOrBestCandidate(expressionBeingAccessed, Cancellation);
 
 				if (symbolBeingAccessed == null || symbolBeingAccessed.Equals(accessedMember.ContainingType, SymbolEqualityComparer.Default))
 					return !IsInWhiteList(accessedMember);
@@ -252,7 +252,7 @@ namespace CoreCompatibilyzer.StaticAnalysis
 			{
 				Cancellation.ThrowIfCancellationRequested();
 
-				if (SemanticModel.GetSymbolOrFirstCandidate(identifierNode, Cancellation) is not ISymbol symbol)
+				if (SemanticModel.GetSymbolOrBestCandidate(identifierNode, Cancellation) is not ISymbol symbol)
 					return;
 
 				Cancellation.ThrowIfCancellationRequested();
@@ -263,7 +263,7 @@ namespace CoreCompatibilyzer.StaticAnalysis
 			{
 				Cancellation.ThrowIfCancellationRequested();
 
-				if (SemanticModel.GetSymbolOrFirstCandidate(qualifiedName, Cancellation) is not ISymbol symbol)
+				if (SemanticModel.GetSymbolOrBestCandidate(qualifiedName, Cancellation) is not ISymbol symbol)
 				{
 					base.VisitQualifiedName(qualifiedName);
 					return;

@@ -16,7 +16,7 @@ namespace CoreCompatibilyzer.Runner.Input
 	{
 		public AppAnalysisContext CreateContext(CommandLineOptions commandLineOptions)
 		{
-			commandLineOptions.ThrowIfNull(nameof(commandLineOptions));
+			commandLineOptions.ThrowIfNull();
 
 			var codeSource = ReadCodeSource(commandLineOptions.CodeSource) ?? throw new ArgumentException("Code source is not specified");
 			ReportMode reportMode = commandLineOptions.IncludeApiUsages 

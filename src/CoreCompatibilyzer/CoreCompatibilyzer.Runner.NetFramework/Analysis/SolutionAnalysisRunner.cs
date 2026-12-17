@@ -21,7 +21,7 @@ internal class SolutionAnalysisRunner
 {
 	public async Task<RunResult> RunAnalysisAsync(AppAnalysisContext analysisContext, CancellationToken cancellationToken)
 	{
-		analysisContext.ThrowIfNull(nameof(analysisContext));
+		analysisContext.ThrowIfNull();
 
 		if (cancellationToken.IsCancellationRequested)
 			return RunResult.Cancelled;

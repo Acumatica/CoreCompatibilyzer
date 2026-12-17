@@ -19,8 +19,8 @@ namespace CoreCompatibilyzer.Runner.Output.Json
 
 		public virtual void OutputReport(CodeSourceReport codeSourceReport, AppAnalysisContext analysisContext, CancellationToken cancellation)
 		{
-			codeSourceReport.ThrowIfNull(nameof(codeSourceReport));
-			analysisContext.ThrowIfNull(nameof(analysisContext));
+			codeSourceReport.ThrowIfNull();
+			analysisContext.ThrowIfNull();
 			cancellation.ThrowIfCancellationRequested();
 
 			var options = GetJsonSerializerOptions();
@@ -32,8 +32,8 @@ namespace CoreCompatibilyzer.Runner.Output.Json
 
 		public virtual void OutputReport(ProjectReport projectReport, AppAnalysisContext analysisContext, CancellationToken cancellation)
 		{
-			projectReport.ThrowIfNull(nameof(projectReport));
-			analysisContext.ThrowIfNull(nameof(analysisContext));
+			projectReport.ThrowIfNull();
+			analysisContext.ThrowIfNull();
 			cancellation.ThrowIfCancellationRequested();
 
 			var options = GetJsonSerializerOptions();

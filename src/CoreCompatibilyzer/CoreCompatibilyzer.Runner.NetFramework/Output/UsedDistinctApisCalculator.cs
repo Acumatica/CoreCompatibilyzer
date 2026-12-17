@@ -20,7 +20,7 @@ namespace CoreCompatibilyzer.Runner.Output
 
 		public UsedDistinctApisCalculator(AppAnalysisContext analysisContext, HashSet<string> usedNamespaces, HashSet<string> usedBannedTypes)
 		{
-			analysisContext.ThrowIfNull(nameof(analysisContext));
+			analysisContext.ThrowIfNull();
 
 			_usedNamespaces  = usedNamespaces ?? new HashSet<string>();
 			_usedBannedTypes = usedBannedTypes ?? new HashSet<string>();
@@ -35,7 +35,7 @@ namespace CoreCompatibilyzer.Runner.Output
 		/// <param name="unsortedApis">The unsorted APIs.</param>
 		/// <returns/>
 		public IEnumerable<Api> GetAllUsedApis(IEnumerable<Api> unsortedApis) =>
-			GetAllUsedApisImpl(unsortedApis.ThrowIfNull(nameof(unsortedApis)));
+			GetAllUsedApisImpl(unsortedApis.ThrowIfNull());
 
 		/// <summary>
 		/// Gets all unsorted used apis in the <paramref name="unsortedDiagnostics"/>.
@@ -44,7 +44,7 @@ namespace CoreCompatibilyzer.Runner.Output
 		/// <returns/>
 		public IEnumerable<Api> GetAllUsedApis(IEnumerable<(Diagnostic Diagnostic, Api BannedApi)> unsortedDiagnostics)
 		{
-			var unsortedApis = unsortedDiagnostics.ThrowIfNull(nameof(unsortedDiagnostics)).Select(d => d.BannedApi);
+			var unsortedApis = unsortedDiagnostics.ThrowIfNull().Select(d => d.BannedApi);
 			return GetAllUsedApisImpl(unsortedApis);
 		}
 

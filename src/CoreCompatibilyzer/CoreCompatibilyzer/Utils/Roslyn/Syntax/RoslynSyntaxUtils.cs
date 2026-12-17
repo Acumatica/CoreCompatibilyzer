@@ -19,8 +19,8 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Syntax
 	{
 		public static bool IsLocalVariable(this SemanticModel semanticModel, MethodDeclarationSyntax containingMethod, string? variableName)
 		{
-			semanticModel.ThrowIfNull(nameof(semanticModel));
-			containingMethod.ThrowIfNull(nameof(containingMethod));
+			semanticModel.ThrowIfNull();
+			containingMethod.ThrowIfNull();
 
 			if (variableName.IsNullOrWhiteSpace())
 				return false;
@@ -167,8 +167,8 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Syntax
 		public static Accessibility? GetAccessibility(this MemberDeclarationSyntax member, SemanticModel semanticModel,
 													 CancellationToken cancellationToken = default)
 		{
-			member.ThrowIfNull(nameof(member));
-			semanticModel.ThrowIfNull(nameof(semanticModel));
+			member.ThrowIfNull();
+			semanticModel.ThrowIfNull();
 			
 			switch (member)
 			{		
@@ -212,7 +212,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Syntax
 		}
 
 		public static bool IsPartial(this TypeDeclarationSyntax typeDeclaration) =>
-			typeDeclaration.ThrowIfNull(nameof(typeDeclaration))
+			typeDeclaration.ThrowIfNull()
 						   .Modifiers
 						   .Any(SyntaxKind.PartialKeyword);
 		
@@ -225,7 +225,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Syntax
 		}
 
 		public static SyntaxTokenList GetModifiers(this SyntaxNode member) =>
-			member.ThrowIfNull(nameof(member)) switch
+			member.ThrowIfNull() switch
 			{
 				BasePropertyDeclarationSyntax basePropertyDeclaration => basePropertyDeclaration.Modifiers,
 				BaseMethodDeclarationSyntax baseMethodDeclaration     => baseMethodDeclaration.Modifiers,
@@ -261,7 +261,7 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Syntax
 
 		public static IEnumerable<AttributeSyntax> GetAttributes(this MemberDeclarationSyntax member)
 		{
-			member.ThrowIfNull(nameof(member));
+			member.ThrowIfNull();
 			return GetAttributesImpl();
 
 			IEnumerable<AttributeSyntax> GetAttributesImpl()

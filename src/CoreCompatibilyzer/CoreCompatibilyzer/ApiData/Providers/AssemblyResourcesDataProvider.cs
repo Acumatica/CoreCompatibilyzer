@@ -35,8 +35,8 @@ namespace CoreCompatibilyzer.ApiData.Providers
 
 		public AssemblyResourcesDataProvider(Assembly assembly, string apiResourceName)
         {
-			_assembly = assembly.ThrowIfNull(nameof(assembly));
-			_apiResourceName = apiResourceName.ThrowIfNullOrWhiteSpace(nameof(apiResourceName));
+			_assembly = assembly.ThrowIfNull();
+			_apiResourceName = apiResourceName.ThrowIfNullOrWhiteSpace();
 		}
 
 		/// <inheritdoc/>

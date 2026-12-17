@@ -20,7 +20,7 @@ namespace CoreCompatibilyzer.Runner.Output.PlainText
 
 		public virtual void OutputReport(CodeSourceReport codeSourceReport, AppAnalysisContext analysisContext, CancellationToken cancellation)
 		{
-			codeSourceReport.ThrowIfNull(nameof(codeSourceReport));
+			codeSourceReport.ThrowIfNull();
 			cancellation.ThrowIfCancellationRequested();
 
 			WriteLine($"{codeSourceReport.CodeSourceName} - Total Errors Count: {codeSourceReport.TotalErrorCount}");
@@ -56,7 +56,7 @@ namespace CoreCompatibilyzer.Runner.Output.PlainText
 
 		public virtual void OutputReport(ProjectReport projectReport, AppAnalysisContext analysisContext, CancellationToken cancellation)
 		{
-			projectReport.ThrowIfNull(nameof(projectReport));
+			projectReport.ThrowIfNull();
 			cancellation.ThrowIfCancellationRequested();
 
 			WriteLine($"{projectReport.ProjectName} - Total Errors Count: {projectReport.TotalErrorCount}");

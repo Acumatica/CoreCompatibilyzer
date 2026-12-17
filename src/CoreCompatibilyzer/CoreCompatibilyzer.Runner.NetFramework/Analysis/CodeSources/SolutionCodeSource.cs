@@ -19,13 +19,13 @@ namespace CoreCompatibilyzer.Runner.Analysis.CodeSources
 
         public SolutionCodeSource(string solutionPath)
         {
-            Location = solutionPath.ThrowIfNullOrWhiteSpace(nameof(solutionPath));
+            Location = solutionPath.ThrowIfNullOrWhiteSpace();
         }
 
 		public Task<Solution> LoadSolutionAsync(MSBuildWorkspace workspace, CancellationToken cancellationToken) =>
 			workspace.OpenSolutionAsync(Location, cancellationToken: cancellationToken);
 
         public IEnumerable<Project> GetProjectsForValidation(Solution solution) =>
-            solution.ThrowIfNull(nameof(solution)).Projects;
+            solution.ThrowIfNull().Projects;
 	}
 }

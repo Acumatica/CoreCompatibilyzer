@@ -20,7 +20,7 @@ namespace CoreCompatibilyzer.Runner.Analysis.CodeSources
 
         public ProjectCodeSource(string projectPath)
         {
-            Location = projectPath.ThrowIfNullOrWhiteSpace(nameof(projectPath));
+            Location = projectPath.ThrowIfNullOrWhiteSpace();
         }
 
 		public async Task<Solution> LoadSolutionAsync(MSBuildWorkspace workspace, CancellationToken cancellationToken)
@@ -31,7 +31,7 @@ namespace CoreCompatibilyzer.Runner.Analysis.CodeSources
 
 		public IEnumerable<Project> GetProjectsForValidation(Solution solution)
 		{
-            var project = solution.ThrowIfNull(nameof(solution)).Projects.FirstOrDefault(p => p.FilePath == Location);
+            var project = solution.ThrowIfNull().Projects.FirstOrDefault(p => p.FilePath == Location);
             return project != null
                 ? new[] { project }
                 : Enumerable.Empty<Project>();

@@ -23,19 +23,19 @@ namespace CoreCompatibilyzer.Runner.Output.Data
 
 		public CodeSourceReport(string codeSourceName, int distinctApisCount, IEnumerable<ProjectReport> projectReports)
 		{
-			CodeSourceName 	  = codeSourceName.ThrowIfNullOrWhiteSpace(nameof(codeSourceName));
+			CodeSourceName 	  = codeSourceName.ThrowIfNullOrWhiteSpace();
 			DistinctApis 	  = null;
 			DistinctApisCount = distinctApisCount;
-			ProjectReports 	  = projectReports.ThrowIfNullOrEmpty(nameof(projectReports)).ToList();
+			ProjectReports 	  = projectReports.ThrowIfNullOrEmpty().ToList();
 			TotalErrorCount   = ProjectReports.Sum(report => report.TotalErrorCount);
 		}
 
 		public CodeSourceReport(string codeSourceName, IEnumerable<Line>? distinctApis, IEnumerable<ProjectReport> projectReports)
 		{
-			CodeSourceName 	  = codeSourceName.ThrowIfNullOrWhiteSpace(nameof(codeSourceName));
+			CodeSourceName 	  = codeSourceName.ThrowIfNullOrWhiteSpace();
 			DistinctApis 	  = distinctApis?.ToList();
 			DistinctApisCount = DistinctApis?.Count ?? 0;
-			ProjectReports 	  = projectReports.ThrowIfNullOrEmpty(nameof(projectReports)).ToList();
+			ProjectReports 	  = projectReports.ThrowIfNullOrEmpty().ToList();
 			TotalErrorCount   = ProjectReports.Sum(report => report.TotalErrorCount);
 		}
 	}

@@ -65,7 +65,7 @@ namespace CoreCompatibilyzer.Runner.Input
 								  bool includeAllDistinctApis, GroupingMode groupingMode, bool showMembersOfUsedType, string? outputFileName, 
 								  bool outputAbsolutePathsToUsages, OutputFormat outputFormat)
 		{
-			CodeSource 					= codeSource.ThrowIfNull(nameof(codeSource));
+			CodeSource 					= codeSource.ThrowIfNull();
 			TargetRuntime 				= targetRuntime;
 			DisableSuppressionMechanism = disableSuppressionMechanism;
 			ReportMode 					= reportMode;
