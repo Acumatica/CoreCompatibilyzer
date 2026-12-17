@@ -166,7 +166,9 @@ namespace CoreCompatibilyzer.StaticAnalysis
 					if (bannedTypeInfos?.Count > 0)
 					{
 						var location = GetLocationFromNode(genericNameNode);
-						ReportApiList(typeSymbol, bannedTypeInfos, location);
+
+						if (location != null)
+							ReportApiList(typeSymbol, bannedTypeInfos, location);
 					}
 				}
 				else if(GetBannedSymbolInfoForNonTypeSymbol(symbol) is ApiSearchResult bannedSymbolInfo)
@@ -179,12 +181,14 @@ namespace CoreCompatibilyzer.StaticAnalysis
 				base.VisitGenericName(genericNameNode);
 
 				//----------------------------------------------------Local Function-----------------------------------------
-				static Location GetLocationFromNode(GenericNameSyntax genericNameNode)
+				static Location? GetLocationFromNode(GenericNameSyntax genericNameNode)
 				{
 					var typeName = genericNameNode.Identifier.ValueText;
-					return !typeName.IsNullOrWhiteSpace()
-						? (genericNameNode.Identifier.GetLocation() ?? genericNameNode.GetLocation())
+					var location = !typeName.IsNullOrWhiteSpace()
+						? (genericNameNode.Identifier.GetLocation().NullIfLocationKindIsNone() ?? genericNameNode.GetLocation())
 						: genericNameNode.GetLocation();
+
+					return location.NullIfLocationKindIsNone();
 				}
 			}
 
@@ -299,10 +303,10 @@ namespace CoreCompatibilyzer.StaticAnalysis
 
 				var overridesChain = nonTypeSymbol.GetOverridden();
 
-				foreach (var overridenSymbol in overridesChain)
+				foreach (var overriddenSymbol in overridesChain)
 				{
-					if (_apiBanInfoRetriever.GetInfoForApi(overridenSymbol) is ApiSearchResult bannedOverridenSymbolInfo)
-						return bannedOverridenSymbolInfo;
+					if (_apiBanInfoRetriever.GetInfoForApi(overriddenSymbol) is ApiSearchResult bannedOverriddenSymbolInfo)
+						return bannedOverriddenSymbolInfo;
 				} 
 
 				return null;

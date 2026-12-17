@@ -7,6 +7,7 @@ using System.Threading;
 using System.Threading.Tasks;
 
 using CoreCompatibilyzer.Utils.Common;
+using CoreCompatibilyzer.Utils.Roslyn.Semantic;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -53,8 +54,8 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Syntax
 				ArrayCreationExpressionSyntax arrayCreation
 					when arrayCreation.Initializer != null => arrayCreation.Initializer.Expressions.Count,
 
-				ArrayCreationExpressionSyntax arrayCreationWithouInitializer => TryGetSizeOfSingleDimensionalNonJaggedArray(arrayCreationWithouInitializer.Type, 
-																															semanticModel, cancellationToken),
+				ArrayCreationExpressionSyntax arrayCreationWithoutInitializer => TryGetSizeOfSingleDimensionalNonJaggedArray(arrayCreationWithoutInitializer.Type, 
+																															 semanticModel, cancellationToken),
 				ImplicitArrayCreationExpressionSyntax implicitArrayCreation  => implicitArrayCreation.Initializer?.Expressions.Count,
 				InitializerExpressionSyntax initializerExpression
 					when initializerExpression.IsKind(SyntaxKind.ArrayInitializerExpression) => initializerExpression.Expressions.Count,
@@ -143,7 +144,8 @@ namespace CoreCompatibilyzer.Utils.Roslyn.Syntax
 		public static Location? GetLocation(this AttributeData? attribute, CancellationToken cancellationToken = default) =>
 			attribute?.ApplicationSyntaxReference
 					 ?.GetSyntax(cancellationToken)
-					 ?.GetLocation();
+					 ?.GetLocation()
+					  .NullIfLocationKindIsNone();
 
 		public static IEnumerable<SyntaxToken> GetIdentifiers(this MemberDeclarationSyntax? member) =>
 			member switch
