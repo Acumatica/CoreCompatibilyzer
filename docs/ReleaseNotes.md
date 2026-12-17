@@ -10,7 +10,8 @@ CoreCompatibilyzer 1.2.0 includes the following updates:
 - The console runner now targets .Net 10.
 - The console runner was renamed to `CoreCompatibilyzer.Runner` to indicate that the runner is not based on .Net Framework.
 - The Roslyn packages have been updated to version 5.13.0, and the C# language version has been increased to 13.0.
-- The console runner no longer uses MSBuildLocator to find MSBuild.
+- The console runner no longer uses MSBuildLocator to find MSBuild. MSBuild is now located and registered automatically by the `Microsoft.CodeAnalysis.Workspaces.Msbuild` package. 
+The `--msBuildPath` option was removed from the console runner and documentation.
 - Vulnerable and deprecated NuGet packages have been removed or updated.
 
 ### Code Fixes
