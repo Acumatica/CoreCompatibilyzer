@@ -46,6 +46,12 @@ namespace CoreCompatibilyzer.Runner
 
 			bool useNonInteractiveMode = commandLineOptions.UseNonInteractiveMode;
 
+			if (Console.IsInputRedirected)
+			{
+				Log.Information("Cannot subscribe to the interactive console cancellation. Console input stream was redirected.");
+				useNonInteractiveMode = true;
+			}
+
 			if (useNonInteractiveMode)
 			{
 				var nonInteractiveValidationResult = await RunValidationAsync(CancellationToken.None).ConfigureAwait(false);
@@ -53,7 +59,7 @@ namespace CoreCompatibilyzer.Runner
 			}
 			else
 			{
-			using var consoleCancellationSubscription = new ConsoleCancellationSubscription(Log.Logger);
+				using var consoleCancellationSubscription = new ConsoleCancellationSubscription(Log.Logger);
 				var interactiveValidationResult = await RunValidationAsync(consoleCancellationSubscription.CancellationToken)
 															.ConfigureAwait(false);
 				return interactiveValidationResult;
@@ -62,17 +68,18 @@ namespace CoreCompatibilyzer.Runner
 			//----------------------------------------------------Local Function-------------------------------------------------------
 			async Task<RunResult> RunValidationAsync(CancellationToken cancellation)
 			{
-			AppAnalysisContext? analysisContext = CreateAnalysisContextFromCommandLineArguments(commandLineOptions);
+				AppAnalysisContext? analysisContext = CreateAnalysisContextFromCommandLineArguments(commandLineOptions);
 
-			if (analysisContext == null)
-				return RunResult.RunTimeError;
+				if (analysisContext == null)
+					return RunResult.RunTimeError;
 
-			var analyzer = new SolutionAnalysisRunner();
-			var analysisResult = await analyzer.RunAnalysisAsync(analysisContext, consoleCancellationSubscription.CancellationToken);
+				var analyzer = new SolutionAnalysisRunner();
+				var analysisResult = await analyzer.RunAnalysisAsync(analysisContext, cancellation);
 
-			OutputValidationResult(analysisResult, analysisContext.CodeSource.Type);
+				OutputValidationResult(analysisResult, analysisContext.CodeSource.Type);
 
-			return analysisResult;
+				return analysisResult;
+			}
 		}
 
 		private static bool TryInitializeSerilog(CommandLineOptions commandLineOptions)
