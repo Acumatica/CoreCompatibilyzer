@@ -12,7 +12,7 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 	public class DotNetVersionReader
 	{
 		private static readonly char[] _versionSeparators = new[] { ',' };
-		private static readonly Dictionary<string, DotNetRuntime> _dotNetCoreVersions = new()
+		private static readonly Dictionary<string, DotNetRuntime> _dotNetCoreVersions = new(StringComparer.OrdinalIgnoreCase)
 		{
 			{ "2.1", DotNetRuntime.DotNetCore21 },
 			{ "2.2", DotNetRuntime.DotNetCore22 },
@@ -24,10 +24,66 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 			{ "8.0", DotNetRuntime.DotNet8 }
 		};
 
-		private static readonly Dictionary<string, DotNetRuntime> _dotNetStandardVersions = new Dictionary<string, DotNetRuntime>
+		private static readonly Dictionary<string, DotNetRuntime> _dotNetStandardVersions = new(StringComparer.OrdinalIgnoreCase)
 		{
 			{ "2.0", DotNetRuntime.DotNetStandard20 },
 			{ "2.1", DotNetRuntime.DotNetStandard21 },
+		};
+
+
+		/// <summary>
+		/// (Immutable) The .Net preprocessor symbols added by MSBuild mapped to .Net runtime versions.
+		/// </summary>
+		/// <remarks>
+		/// The mapping is taken from this documentation:
+		/// https://learn.microsoft.com/en-us/dotnet/standard/frameworks#preprocessor-symbols
+		/// </remarks>
+		private static readonly Dictionary<string, DotNetRuntime> _dotNetPreprocessorSymbols = new(StringComparer.OrdinalIgnoreCase)
+		{
+			{ "NETFRAMEWORK"  , DotNetRuntime.DotNetFramework },
+			{ "NET481"		  , DotNetRuntime.DotNetFramework },
+			{ "NET48"		  , DotNetRuntime.DotNetFramework },
+			{ "NET472"		  , DotNetRuntime.DotNetFramework },
+			{ "NET471"		  , DotNetRuntime.DotNetFramework },
+			{ "NET47"		  , DotNetRuntime.DotNetFramework },
+			{ "NET462"		  , DotNetRuntime.DotNetFramework },
+			{ "NET461"		  , DotNetRuntime.DotNetFramework },
+			{ "NET46"		  , DotNetRuntime.DotNetFramework },
+			{ "NET452"		  , DotNetRuntime.DotNetFramework },
+			{ "NET451"		  , DotNetRuntime.DotNetFramework },
+			{ "NET45"		  , DotNetRuntime.DotNetFramework },
+			{ "NET40"		  , DotNetRuntime.DotNetFramework },
+			{ "NET35"		  , DotNetRuntime.DotNetFramework },
+			{ "NET20"		  , DotNetRuntime.DotNetFramework },
+
+			{ "NETSTANDARD2_1", DotNetRuntime.DotNetStandard21 },
+			{ "NETSTANDARD2_0", DotNetRuntime.DotNetStandard20 },
+			{ "NETSTANDARD1_6", DotNetRuntime.DotNetStandard16 },
+			{ "NETSTANDARD1_5", DotNetRuntime.DotNetStandard15 },
+			{ "NETSTANDARD1_4", DotNetRuntime.DotNetStandard14 },
+			{ "NETSTANDARD1_3", DotNetRuntime.DotNetStandard13 },
+			{ "NETSTANDARD1_2", DotNetRuntime.DotNetStandard12 },
+			{ "NETSTANDARD1_1", DotNetRuntime.DotNetStandard11 },
+			{ "NETSTANDARD1_0", DotNetRuntime.DotNetStandard10 },
+			{ "NETSTANDARD"	  , DotNetRuntime.DotNetStandard10 },	// Pick minimum .Net Standard version if no version is specified
+
+			{ "NET11_0"		  , DotNetRuntime.DotNet11 },
+			{ "NET10_0"		  , DotNetRuntime.DotNet10 },
+			{ "NET9_0"		  , DotNetRuntime.DotNet9 },
+			{ "NET8_0"		  , DotNetRuntime.DotNet8 },
+			{ "NET7_0"		  , DotNetRuntime.DotNet7 },
+			{ "NET6_0"		  , DotNetRuntime.DotNet6 },
+			{ "NET5_0"		  , DotNetRuntime.DotNet5 },
+			{ "NET"			  , DotNetRuntime.DotNet5 },			// Pick minimum .Net version if no version is specified
+
+			{ "NETCOREAPP3_1" , DotNetRuntime.DotNetCore31 },
+			{ "NETCOREAPP3_0" , DotNetRuntime.DotNetCore30 },
+			{ "NETCOREAPP2_2" , DotNetRuntime.DotNetCore22 },
+			{ "NETCOREAPP2_1" , DotNetRuntime.DotNetCore21 },
+			{ "NETCOREAPP2_0" , DotNetRuntime.DotNetCore20 },
+			{ "NETCOREAPP1_1" , DotNetRuntime.DotNetCore11 },
+			{ "NETCOREAPP1_0" , DotNetRuntime.DotNetCore10 },
+			{ "NETCOREAPP"	  , DotNetRuntime.DotNetCore10 }		// // Pick minimum .Net Core version if no version is specified
 		};
 
 		private const string DotNetFrameworkPrefix = ".NETFramework";
@@ -60,10 +116,9 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 			{
 				if (minSupportedVersion == null || DotNetRunTimeComparer.Instance.Compare(minSupportedVersion.Value, version) > 0)
 					minSupportedVersion = version;
-				
 			}
 
-			return minSupportedVersion;
+			return minSupportedVersion ?? TryGetTargetFrameworkFromPreprocessorSymbols(compilation);
 		}
 
 		private DotNetRuntime? TryParseTargetFrameworkAttribute(AttributeData targetFrameworkAttributeInfo)
@@ -115,6 +170,45 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 
 				default:
 					return null;
+			}
+		}
+	
+		private DotNetRuntime? TryGetTargetFrameworkFromPreprocessorSymbols(Compilation compilation)
+		{
+			var syntaxTree = compilation.SyntaxTrees.FirstOrDefault();
+
+			if (syntaxTree == null)
+				return null;
+
+			var preprocessorSymbolNames = syntaxTree.Options.PreprocessorSymbolNames;
+			var parsedVersions = ParseDotNetVersionsFromPreprocessorSymbols(preprocessorSymbolNames);
+
+			DotNetRuntime? minSupportedVersion = null;
+
+			foreach (DotNetRuntime version in parsedVersions)
+			{
+				if (minSupportedVersion == null || DotNetRunTimeComparer.Instance.Compare(minSupportedVersion.Value, version) > 0)
+					minSupportedVersion = version;
+			}
+
+			return minSupportedVersion;
+		}
+
+		private IEnumerable<DotNetRuntime> ParseDotNetVersionsFromPreprocessorSymbols(IEnumerable<string> allPreprocessorSymbolNames)
+		{
+			foreach (string preprocessorSymbolName in allPreprocessorSymbolNames)
+			{
+				// filter out symbols that are not related to .NET versions or are not the minimum version symbols
+				if (!preprocessorSymbolName.Contains("NET", StringComparison.OrdinalIgnoreCase) ||
+					preprocessorSymbolName.Contains("_OR_GREATER", StringComparison.OrdinalIgnoreCase))
+				{
+					continue;
+				}
+
+				if (_dotNetPreprocessorSymbols.TryGetValue(preprocessorSymbolName, out var dotNetRuntimeVersion))
+				{
+					yield return dotNetRuntimeVersion;
+				}
 			}
 		}
 	}
