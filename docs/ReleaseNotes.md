@@ -8,7 +8,7 @@ Most of the fixes in this release have been ported from the Acuminator banned AP
 ### New Features
 CoreCompatibilyzer 1.1.0 introduces the following new features:
 - The console runner now supports a non-interactive mode, which is useful for CI/CD pipelines. In this mode, the console runner does not prompt for user input and exits 
-with a non-zero exit code if any banned APIs are found. The non-interactive mode can be enabled by using the `--nonInteractive` command-line flag. 
+with a non-zero exit code if any banned APIs are found. The non-interactive mode can be enabled by using the `--non-interactive` command-line flag.
 
 ### Platform Updates and Breaking Changes
 CoreCompatibilyzer 1.2.0 includes the following updates:
