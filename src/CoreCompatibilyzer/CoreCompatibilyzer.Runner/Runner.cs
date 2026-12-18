@@ -44,7 +44,24 @@ namespace CoreCompatibilyzer.Runner
 			if (!TryInitializeSerilog(commandLineOptions))
 				return RunResult.RunTimeError;
 
+			bool useNonInteractiveMode = commandLineOptions.UseNonInteractiveMode;
+
+			if (useNonInteractiveMode)
+			{
+				var nonInteractiveValidationResult = await RunValidationAsync(CancellationToken.None).ConfigureAwait(false);
+				return nonInteractiveValidationResult;
+			}
+			else
+			{
 			using var consoleCancellationSubscription = new ConsoleCancellationSubscription(Log.Logger);
+				var interactiveValidationResult = await RunValidationAsync(consoleCancellationSubscription.CancellationToken)
+															.ConfigureAwait(false);
+				return interactiveValidationResult;
+			}
+
+			//----------------------------------------------------Local Function-------------------------------------------------------
+			async Task<RunResult> RunValidationAsync(CancellationToken cancellation)
+			{
 			AppAnalysisContext? analysisContext = CreateAnalysisContextFromCommandLineArguments(commandLineOptions);
 
 			if (analysisContext == null)

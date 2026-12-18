@@ -13,7 +13,7 @@ namespace CoreCompatibilyzer.Runner.Input
 	internal class CommandLineOptions
 	{
 		/// <summary>
-		/// The code source that will be analysed for the compatibility with the of .Net Core 2.2 runtime.
+		/// The code source that will be analyzed for the compatibility with the of .Net Core 2.2 runtime.
 		/// </summary>
 		/// <remarks>
 		/// Currently, the supported code sources are C# projects and C# solutions.
@@ -141,10 +141,28 @@ namespace CoreCompatibilyzer.Runner.Input
 						   "- \"json\" to output the report in JSON format.")]
 		public string? OutputFormat { get; }
 
+		/// <summary>
+		/// An optional flag that forces the runner to run in non-interactive mode.<br/>
+		/// In this mode some interactive features like interactive cancellation of the analysis with "Ctrl + C" are disabled.<br/>
+		/// This mode is useful when the runner is run in automated environments like CI/CD pipelines where no user interaction is possible.<br/>
+		/// Some automated environments like Azure Pipelines may throw error if the application will attempt to use one of interactive features.
+		/// By default, CoreCompatibilyzer runner runs the analysis in the interactive mode.
+		/// </summary>
+		[Option(longName: CommandLineArgNames.UseNonInteractiveMode, Default = false,
+				HelpText = $"""
+						   Optional. A flag that forces the runner to run in non-interactive mode.
+						   In this mode some interactive features like interactive cancellation of the analysis with "Ctrl + C" are disabled.
+						   This mode is useful when the runner is run in automated environments like CI/CD pipelines where no user interaction is possible.
+						   Some automated environments like Azure Pipelines may throw error if the application will attempt to use one of interactive features.
+						   By default, CoreCompatibilyzer runner runs the analysis in the interactive mode.
+						   """)]
+		public bool UseNonInteractiveMode { get; }
+
 		// Constructor arguments order must be the same as the properties order. This allows command line parser to initialize immutable options object via constructor.
 		// See this for details: https://github.com/commandlineparser/commandline/wiki/Immutable-Options-Type
 		public CommandLineOptions(string codeSource, string? verbosity, bool disableSuppressionMechanism, bool includeApiUsages, bool includeAllDistinctApis,
-								  bool showMembersOfUsedType, string? reportGrouping, string? outputFileName, bool outputAbsolutePathsToUsages, string? outputFormat)
+								  bool showMembersOfUsedType, string? reportGrouping, string? outputFileName, bool outputAbsolutePathsToUsages, 
+								  string? outputFormat, bool useNonInteractiveMode)
 		{
 			CodeSource 					= codeSource;
 			Verbosity 					= verbosity;
@@ -156,6 +174,7 @@ namespace CoreCompatibilyzer.Runner.Input
 			OutputFileName				= outputFileName;
 			OutputAbsolutePathsToUsages = outputAbsolutePathsToUsages;
 			OutputFormat				= outputFormat;
+			UseNonInteractiveMode		= useNonInteractiveMode;
 		}
 	}
 }
