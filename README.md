@@ -38,21 +38,22 @@ Below is the list of command-line arguments.
 
 | Argument  |  Description                                                                        |
 | ------    | ----------------------------------------------------------------------------------- | 
-|  codeSource (position 0)             | Required. A path to the *code source* that will be validated. The term *code source* is a general term describing components and services that can provide source code to the tool. Currently, the supported code sources are C# projects and C# solutions. | 
-| -v, &#8209;&#8209;verbosity          | By using this optional parameter, you can explicitly specify logger verbosity. The allowed values are taken from the "Serilog.Events.LogEventLevel enum. The allowed values are `Verbose`, `Debug`, `Information`, `Warning`, `Error`, and `Fatal`. By default, the logger will use the `Information` verbosity. | 
-| &#8209;&#8209;noSuppression          | When this optional flag is specified, the code analysis will not take into consideration suppression comments that are present in the code and will report suppressed diagnostics. | 
-| &#8209;&#8209;withUsages             | By default, the report output includes only a shortened list of the used banned APIs. Set this flag to include the locations of the used banned API calls in the report. | 
-| &#8209;&#8209;withDistinctApis       | If this flag is set, the report will start with a list of all distinct APIs used by the code source. | 
-| &#8209;&#8209;showMembersOfUsedType  | When the report is displayed in a shortened form without the locations of the banned API calls, it can be shortened even more. By default, the report will not display banned type member APIs that have been used if their containing type is also banned and used by the code being analyzed. Set this flag to include the banned type member APIs in the report along with their containing type. This flag does not affect the report when the `--withUsages` argument is specified. | 
-| -g, &#8209;&#8209;grouping           | By using this parameter, you can specify the grouping of API calls. By default, there is no grouping. You can specify the grouping of the reported API calls by namespaces, types, APIs, or any combination of them as follows: |
-|                                      |      - Add `f` or `F` to group the API uses by source files.  |
-|                                      |      - Add `n` or `N` to group the API uses by namespaces.  |
-|                                      |      - Add `t` or `T` to group the API uses by types. |
-|                                      |      - Add `a` or `A` to group the API uses by APIs. | 
-| -f, &#8209;&#8209;file               | The name of the output file. If the name is not specified, the report will be generated to the console window. | 
-| &#8209;&#8209;outputAbsolutePaths    | When the report is set to generate the detailed list of banned APIs with their uses, this flag regulates how the locations of API uses will be generated. By default, file paths in locations are relative to the containing project directory. However, if this flag is set, the absolute file paths will be used. This flag does not affect the report when the `--withUsages` argument is not specified. | 
-| &#8209;&#8209;format                 | The report output format, which can be one of the following: |
-|                                      | - `text` to generate the report in plain text. This is the default output mode.  |
-|                                      | - `json` to generate the report in JSON format.  |
-| &#8209;&#8209;help                   | Displays the description of arguments. |
-| &#8209;&#8209;version                | Displays the version information. |
+|  codeSource (position 0)  | Required. A path to the *code source* that will be validated. The term *code source* is a general term describing components and services that can provide source code to the tool. Currently, the supported code sources are C# projects and C# solutions. | 
+| `-v`, `--verbosity`       | By using this optional parameter, you can explicitly specify logger verbosity. The allowed values are taken from the "Serilog.Events.LogEventLevel enum. The allowed values are `Verbose`, `Debug`, `Information`, `Warning`, `Error`, and `Fatal`. By default, the logger will use the `Information` verbosity. | 
+| `--noSuppression`         | When this optional flag is specified, the code analysis will not take into consideration suppression comments that are present in the code and will report suppressed diagnostics. | 
+| `--withUsages`            | By default, the report output includes only a shortened list of the used banned APIs. Set this flag to include the locations of the used banned API calls in the report. | 
+| `--withDistinctApis`      | If this flag is set, the report will start with a list of all distinct APIs used by the code source. | 
+| `--showMembersOfUsedType` | When the report is displayed in a shortened form without the locations of the banned API calls, it can be shortened even more. By default, the report will not display banned type member APIs that have been used if their containing type is also banned and used by the code being analyzed. Set this flag to include the banned type member APIs in the report along with their containing type. This flag does not affect the report when the `--withUsages` argument is specified. | 
+| `-g`, `--grouping`        | By using this parameter, you can specify the grouping of API calls. By default, there is no grouping. You can specify the grouping of the reported API calls by namespaces, types, APIs, or any combination of them as follows: |
+|                           |      - Add `f` or `F` to group the API uses by source files.  |
+|                           |      - Add `n` or `N` to group the API uses by namespaces.  |
+|                           |      - Add `t` or `T` to group the API uses by types. |
+|                           |      - Add `a` or `A` to group the API uses by APIs. | 
+| `-f`, `--file`            | The name of the output file. If the name is not specified, the report will be generated to the console window. | 
+| `--outputAbsolutePaths`   | When the report is set to generate the detailed list of banned APIs with their uses, this flag regulates how the locations of API uses will be generated. By default, file paths in locations are relative to the containing project directory. However, if this flag is set, the absolute file paths will be used. This flag does not affect the report when the `--withUsages` argument is not specified. | 
+| `--format`                | The report output format, which can be one of the following: |
+|                           | - `text` to generate the report in plain text. This is the default output mode.  |
+|                           | - `json` to generate the report in JSON format.  |
+| `--non-interactive`       | Optional. A flag that forces the console runner to run in non-interactive mode. In this mode, some interactive features such as interactive cancellation of the analysis with "Ctrl + C" are disabled. This mode is useful when CoreCompatibilyzer is executed in automated environments like CI/CD pipelines where no user interaction is possible. Some automated environments such as Azure Pipelines may throw an error if the application attempts to use one of the interactive features. |
+| `--help`                  | Displays the description of arguments. |
+| `--version`               | Displays the version information. |

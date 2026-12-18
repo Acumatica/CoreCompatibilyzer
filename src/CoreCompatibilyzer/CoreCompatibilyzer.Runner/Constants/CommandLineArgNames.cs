@@ -17,6 +17,8 @@ namespace CoreCompatibilyzer.Runner.Constants
 		public const string ShowMembersOfUsedType = "showMembersOfUsedType";
 		public const string OutputAbsolutePathsToUsages = "outputAbsolutePaths";
 
+		public const string UseNonInteractiveMode = "non-interactive";
+
 		public const char ReportGroupingShort = 'g';
 		public const string ReportGroupingLong = "grouping";
 

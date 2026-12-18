@@ -69,8 +69,7 @@ internal class SolutionAnalysisRunner
 			return RunResult.RunTimeError;
 		}
 
-		Log.Information("Successfully loaded the code source \"{CodeSourcePath}\".", analysisContext.CodeSource.Location);
-		Log.Debug("Count of loaded projects: {ProjectsCount}.", solution.ProjectIds.Count);
+		LogSolutionLoadResult(analysisContext, workspace, solution);
 
 		Log.Information("Load banned API data and initialize analyzers");
 		var solutionCompatibilityAnalyzer = SolutionCompatibilityAnalyzer.CreateAnalyzer(cancellationToken);
@@ -80,6 +79,24 @@ internal class SolutionAnalysisRunner
 			
 		Log.Information("Successfully finished validating the solution.");
 		return validationResult;
+	}
+
+	private void LogSolutionLoadResult(AppAnalysisContext analysisContext, MSBuildWorkspace workspace, Solution solution)
+	{
+		int loadFailuresCount = workspace.Diagnostics.Count(diagnostic => diagnostic.Kind == WorkspaceDiagnosticKind.Failure);
+
+		if (loadFailuresCount == 0)
+		{
+			Log.Information("Successfully loaded the code source \"{CodeSourcePath}\".", analysisContext.CodeSource.Location);
+		}
+		else
+		{
+			Log.Warning("The code source \"{CodeSourcePath}\" was loaded with {FailuresCount} error(s). Some projects may not have been loaded correctly, " +
+						"so the report may be incomplete.", 
+						analysisContext.CodeSource.Location, loadFailuresCount);
+		}
+
+		Log.Information("Count of loaded projects: {ProjectsCount}.", solution.ProjectIds.Count);
 	}
 
 	private void OnCodeSourceLoadError(WorkspaceDiagnosticEventArgs e)
