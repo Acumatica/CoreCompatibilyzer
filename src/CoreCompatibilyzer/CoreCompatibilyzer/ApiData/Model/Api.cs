@@ -43,8 +43,7 @@ namespace CoreCompatibilyzer.ApiData.Model
 		{
 			Kind	   = apiSymbol.ThrowIfNull().GetApiKind();
 			ExtraInfo  = apiExtraInfo;
-			DocID	   = apiSymbol.GetDocumentationCommentId().NullIfWhiteSpace() ??
-						 throw new InvalidOperationException($"Failed to get Doc ID for symbol {apiSymbol.ToString()}");
+			DocID	   = GetDocIdForSymbol(apiSymbol, Kind);
 			FullName   = DocID.Substring(NameOffset);
 			Namespace  = apiSymbol.ContainingNamespace?.ToString() ?? string.Empty;
 
@@ -80,6 +79,21 @@ namespace CoreCompatibilyzer.ApiData.Model
 			}
 
 			RawApiData = GetRawApiData();
+		}
+
+		private string GetDocIdForSymbol(ISymbol apiSymbol, ApiKind apiKind)
+		{
+			string docID = apiSymbol.GetDocumentationCommentId().NullIfWhiteSpace() ??
+						   throw new InvalidOperationException($"Failed to get Doc ID for symbol {apiSymbol.ToString()}");
+
+			bool isError = apiSymbol.Kind == SymbolKind.ErrorType ||
+						   apiSymbol.Name[0] == CommonConstants.Chars.ErrorDocIdPrefix;
+			if (isError)
+			{
+				docID = apiKind.GetDocIdPrefixChar() + docID.Substring(1);
+			}
+
+			return docID;
 		}
 
 		private string GetRawApiData()
