@@ -174,7 +174,7 @@ namespace CoreCompatibilyzer.Runner.Analysis
 			{
 				Log.Information("The .Net runtime version \"{ProjectDotNetVersion}\" of the project \"{ProjectName}\" " +
 								"is greater or equals to the target .Net runtime version \"{TargetDotNetVersion}\". " +
-								"The project and does not require check.",
+								"The project does not require check.",
 								projectVersion.Value, project.Name, targetVersion);
 				return RunResult.Success;
 			}
@@ -187,7 +187,7 @@ namespace CoreCompatibilyzer.Runner.Analysis
 			{
 				Log.Information("The .Net runtime version \"{ProjectDotNetVersion}\" of the project \"{ProjectName}\" " +
 								"is compatible with the target .Net runtime version \"{TargetDotNetVersion}\". " +
-								"The project and does not require check.",
+								"The project does not require check.",
 								projectVersion.Value, project.Name, targetVersion);
 				return RunResult.Success;
 			}
