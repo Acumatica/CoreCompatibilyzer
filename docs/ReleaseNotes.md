@@ -25,7 +25,9 @@ CoreCompatibilyzer 1.2.0 contains the following code fixes:
 the analysis of an unchanged code source can report more APIs than in the previous version.**
 - File-scoped namespace declarations, such as `namespace MyCompany.MyProduct;`, are no longer reported as uses of the namespace they declare. Previously, the analysis results depended on 
 whether a namespace was declared in the file-scoped form or in the block-scoped form.
-- The calculation of the target framework version has been improved. CoreCompatibilyzer now can determine the target .Net runtime version from the preprocessor symbols added to the project by MSBuild.
+- Added handling of unresolved symbols which Roslyn reports as `ErrorTypeSymbol`. Previously, CoreCompatibilyzer reported a runtime error when it encountered such symbols.
+- The calculation of the target framework version has been improved. CoreCompatibilyzer now can determine the target .Net runtime version from the preprocessor symbols added to the project by MSBuild. 
+This fix allows CoreCompatibilyzer to analyze projects that previously were reported as having runtime errors because of the inability to determine project's target runtime.
 - The analysis of calls that cannot be resolved to a single API has been fixed. When a call site is ambiguous, inaccessible, or cannot be resolved because of a missing reference, 
 CoreCompatibilyzer now selects the overload that matches the number of arguments at the call site instead of an arbitrary candidate. This affects mostly the analysis of code sources that do not compile, 
 which is a common scenario for the solutions that have not been migrated yet.
