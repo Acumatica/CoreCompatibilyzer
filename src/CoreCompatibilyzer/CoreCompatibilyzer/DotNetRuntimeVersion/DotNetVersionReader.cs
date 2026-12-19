@@ -199,13 +199,6 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 		{
 			foreach (string preprocessorSymbolName in allPreprocessorSymbolNames)
 			{
-				// filter out symbols that are not related to .NET versions or are not the minimum version symbols
-				if (!preprocessorSymbolName.Contains("NET", StringComparison.OrdinalIgnoreCase) ||
-					preprocessorSymbolName.Contains("_OR_GREATER", StringComparison.OrdinalIgnoreCase))
-				{
-					continue;
-				}
-
 				if (_dotNetPreprocessorSymbols.TryGetValue(preprocessorSymbolName, out var dotNetRuntimeVersion))
 				{
 					yield return dotNetRuntimeVersion;
