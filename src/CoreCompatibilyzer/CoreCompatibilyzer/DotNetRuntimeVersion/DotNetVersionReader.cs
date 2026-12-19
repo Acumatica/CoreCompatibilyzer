@@ -103,8 +103,12 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 
 		public DotNetRuntime? GetRuntimeVersion(Compilation compilation)
 		{
-			compilation.ThrowIfNull();
+			var runtimeVersionFromTargetFrameworkAttributes = TryGetRuntimeVersionFromTargetFrameworkAttributes(compilation.ThrowIfNull());
+			return runtimeVersionFromTargetFrameworkAttributes ?? TryGetTargetFrameworkFromPreprocessorSymbols(compilation);
+		}
 
+		private DotNetRuntime? TryGetRuntimeVersionFromTargetFrameworkAttributes(Compilation compilation)
+		{
 			var targetFrameworkAttribute = compilation.GetTypeByMetadataName(TypeNames.TargetFrameworkAttribute);
 
 			if (targetFrameworkAttribute == null)
@@ -128,7 +132,7 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 					minSupportedVersion = version;
 			}
 
-			return minSupportedVersion ?? TryGetTargetFrameworkFromPreprocessorSymbols(compilation);
+			return minSupportedVersion;
 		}
 
 		private DotNetRuntime? TryParseTargetFrameworkAttribute(AttributeData targetFrameworkAttributeInfo)
