@@ -340,17 +340,41 @@ namespace CoreCompatibilyzer.StaticAnalysis
 
 			private bool ReportApi(ISymbol symbolToReport, ApiSearchResult banApiInfo, Location? location, bool checkWhiteList)
 			{
-				if (checkWhiteList && IsInWhiteList(symbolToReport))
+				if (banApiInfo.ApiFoundInDB.RawApiData.IsNullOrWhiteSpace() || banApiInfo.ApiFoundInDB.Kind == ApiKind.Undefined)
 					return false;
+
+				if (checkWhiteList && IsInWhiteList(symbolToReport))
+					return false;	
 
 				if (location != null && !_reportedErrors.Add((location, banApiInfo.ClosestBannedApi)!))
 					return false;
 
 				var diagnosticDescriptor = GetDiagnosticFromBannedApiInfo(banApiInfo.ApiFoundInDB.ExtraInfo);
+
+				// Error correction attempt for API found in DB. It should work due to the check at the beginning of the method
+				var apiFoundInDbRawData = 
+					banApiInfo.ApiFoundInDB.RawApiData[0] == CommonConstants.Chars.ErrorDocIdPrefix
+						? banApiInfo.ApiFoundInDB.Kind.GetDocIdPrefixChar() + banApiInfo.ApiFoundInDB.RawApiData.Substring(1)
+						: banApiInfo.ApiFoundInDB.RawApiData;
+
+				// Error correction attempt for closest banned API. In case of unrecoverable errors we fallback to the API found in DB
+				string closestBannedApiData;
+
+				if (banApiInfo.ClosestBannedApi.RawApiData.IsNullOrWhiteSpace())
+					closestBannedApiData = apiFoundInDbRawData;
+				else
+				{
+					closestBannedApiData = banApiInfo.ClosestBannedApi.RawApiData[0] != CommonConstants.Chars.ErrorDocIdPrefix
+						? banApiInfo.ClosestBannedApi.RawApiData
+						: banApiInfo.ClosestBannedApi.Kind == ApiKind.Undefined
+							? apiFoundInDbRawData
+							: banApiInfo.ClosestBannedApi.Kind.GetDocIdPrefixChar() + banApiInfo.ClosestBannedApi.RawApiData.Substring(1);
+				}
+
 				var diagnosticProperties = new Dictionary<string, string>
 				{
-					{ CommonConstants.ClosestBannedApiProperty, banApiInfo.ClosestBannedApi.RawApiData },
-					{ CommonConstants.ApiFoundInDbProperty,		banApiInfo.ApiFoundInDB.RawApiData },
+					{ CommonConstants.ClosestBannedApiProperty, closestBannedApiData },
+					{ CommonConstants.ApiFoundInDbProperty,     apiFoundInDbRawData },
 				}
 				.ToImmutableDictionary();
 

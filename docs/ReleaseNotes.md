@@ -6,7 +6,7 @@ CoreCompatibilyzer 1.2.0 provides the bugfixes and platform updates described in
 Most of the fixes in this release have been ported from the Acuminator banned API analyzer, which shares its analysis engine with CoreCompatibilyzer.
 
 ### New Features
-CoreCompatibilyzer 1.1.0 introduces the following new features:
+CoreCompatibilyzer 1.2.0 introduces the following new features:
 - The console runner now supports a non-interactive mode, which is useful for CI/CD pipelines. In this mode, the console runner does not prompt for user input and exits 
 with a non-zero exit code if any banned APIs are found. The non-interactive mode can be enabled by using the `--non-interactive` command-line flag.
 
@@ -25,6 +25,9 @@ CoreCompatibilyzer 1.2.0 contains the following code fixes:
 the analysis of an unchanged code source can report more APIs than in the previous version.**
 - File-scoped namespace declarations, such as `namespace MyCompany.MyProduct;`, are no longer reported as uses of the namespace they declare. Previously, the analysis results depended on 
 whether a namespace was declared in the file-scoped form or in the block-scoped form.
+- Added handling of unresolved symbols which Roslyn reports as `ErrorTypeSymbol`. Previously, CoreCompatibilyzer reported a runtime error when it encountered such symbols.
+- The calculation of the target framework version has been improved. CoreCompatibilyzer now can determine the target .Net runtime version from the preprocessor symbols added to the project by MSBuild. 
+This fix allows CoreCompatibilyzer to analyze projects that previously were reported as having runtime errors because of the inability to determine project's target runtime.
 - The analysis of calls that cannot be resolved to a single API has been fixed. When a call site is ambiguous, inaccessible, or cannot be resolved because of a missing reference, 
 CoreCompatibilyzer now selects the overload that matches the number of arguments at the call site instead of an arbitrary candidate. This affects mostly the analysis of code sources that do not compile, 
 which is a common scenario for the solutions that have not been migrated yet.
@@ -32,6 +35,8 @@ which is a common scenario for the solutions that have not been migrated yet.
 - Diagnostics reported on generic names no longer lose their location in the source code.
 - The retrieval of the API data is now cancelled correctly when the analysis is cancelled.
 - A potential null dereference in the comparison of two APIs has been fixed.
+- The support for projects targeting multiple .Net runtimes has been improved. CoreCompatibilyzer now analyzes all target frameworks of a project instead of only the first one.
+- CoreCompatibilyzer now supports analysis of more .Net runtimes.
 
 ## CoreCompatibilyzer 1.1.0: January 31, 2025
 CoreCompatibilyzer 1.1.0 provides the new features and bugfixes described in this section, as well as the features described below for previous versions of CoreCompatibilyzer.

@@ -6,6 +6,7 @@ using CoreCompatibilyzer.ApiData.Model;
 using CoreCompatibilyzer.ApiData.Storage;
 
 using Microsoft.CodeAnalysis;
+using CoreCompatibilyzer.Constants;
 
 namespace CoreCompatibilyzer.StaticAnalysis.ApiInfoRetrievers
 {
@@ -80,7 +81,7 @@ namespace CoreCompatibilyzer.StaticAnalysis.ApiInfoRetrievers
 
 		protected (Api? Info, string? SymbolName) GetInfoForRegularSymbol(ISymbol symbol, ApiKind symbolKind)
 		{
-			string? symbolDocID = symbol.GetDocumentationCommentId().NullIfWhiteSpace();
+			string? symbolDocID = GetDocumentationIdWithErrorCorrection(symbol, symbolKind);
 
 			if (symbolDocID == null)
 				return default;
@@ -91,7 +92,7 @@ namespace CoreCompatibilyzer.StaticAnalysis.ApiInfoRetrievers
 			// Fallback to generic definition if not found directly
 			if (symbolApiInfo == null && !SymbolEqualityComparer.Default.Equals(symbol, symbol.OriginalDefinition))
 			{
-				string? originalDefinitionSymbolDocID = symbol.OriginalDefinition.GetDocumentationCommentId().NullIfWhiteSpace();
+				string? originalDefinitionSymbolDocID = GetDocumentationIdWithErrorCorrection(symbol.OriginalDefinition, symbolKind);
 
 				if (originalDefinitionSymbolDocID == null)
 					return default;
@@ -105,6 +106,24 @@ namespace CoreCompatibilyzer.StaticAnalysis.ApiInfoRetrievers
 									? symbol.OriginalDefinition.ToString()
 									: symbol.ToString())
 				: default;
+		}
+
+		protected string? GetDocumentationIdWithErrorCorrection(ISymbol symbol, ApiKind symbolKind)
+		{
+			string? symbolDocID = symbol.GetDocumentationCommentId().NullIfWhiteSpace();
+
+			if (symbolDocID == null)
+				return null;
+
+			if (symbolDocID[0] == CommonConstants.Chars.ErrorDocIdPrefix)
+			{
+				if (symbolKind == ApiKind.Undefined)
+					return default;
+
+				symbolDocID = symbolKind.GetDocIdPrefixChar() + symbolDocID.Substring(1);
+			}
+
+			return symbolDocID;
 		}
 	}
 }

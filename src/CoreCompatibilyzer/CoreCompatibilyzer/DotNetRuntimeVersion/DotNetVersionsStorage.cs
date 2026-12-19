@@ -14,10 +14,10 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 		private readonly DotNetVersionReader _dotNetVersionReader = new();
 
 		// use 1 lock per assembly
-		private readonly ConcurrentDictionary<AssemblyIdentity, object> _assemblyLocks = new();
+		private readonly ConcurrentDictionary<Guid, object> _assemblyLocks = new();
 
 		// Use simple dictionary for storing runtime versions 
-		private readonly Dictionary<AssemblyIdentity, DotNetRuntime?> _assembliesRunTimeVersions = new();
+		private readonly Dictionary<Guid, DotNetRuntime?> _assembliesRunTimeVersions = new();
 
 		public static DotNetVersionsStorage Instance 
 		{ 
@@ -28,24 +28,24 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 		{
 		}
 
-		public DotNetRuntime? GetDotNetRuntimeVersion(Compilation compilation)
+		public DotNetRuntime? GetDotNetRuntimeVersion(Compilation compilation, Guid projectID)
 		{
+			// project ID is needed to distinguish assemblies for the same project with multiple target frameworks.
+			// Such projects should have different project IDs but same assembly identity
 			compilation.ThrowIfNull();
 
-			AssemblyIdentity identity = compilation.Assembly.Identity;
-
-			if (_assembliesRunTimeVersions.TryGetValue(identity, out DotNetRuntime? runtimeVersion))
+			if (_assembliesRunTimeVersions.TryGetValue(projectID, out DotNetRuntime? runtimeVersion))
 				return runtimeVersion;
 
-			var assemblyLocker = _assemblyLocks.GetOrAdd(identity, key => new object());
+			var assemblyLocker = _assemblyLocks.GetOrAdd(projectID, key => new object());
 
 			lock (assemblyLocker) 
 			{
-				if (_assembliesRunTimeVersions.TryGetValue(identity, out runtimeVersion))
+				if (_assembliesRunTimeVersions.TryGetValue(projectID, out runtimeVersion))
 					return runtimeVersion;
 
 				runtimeVersion = _dotNetVersionReader.GetRuntimeVersion(compilation);
-				_assembliesRunTimeVersions[identity] = runtimeVersion;
+				_assembliesRunTimeVersions[projectID] = runtimeVersion;
 
 				return runtimeVersion;
 			}

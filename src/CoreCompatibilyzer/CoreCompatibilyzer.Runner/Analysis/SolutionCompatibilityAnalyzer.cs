@@ -145,7 +145,7 @@ namespace CoreCompatibilyzer.Runner.Analysis
 			Log.Debug("Obtained Roslyn compilation data for the project \"{ProjectName}\" successfully.", project.Name);
 			Log.Debug("Obtaining .Net runtime version targeted by the project \"{ProjectName}\".", project.Name);
 
-			var dotNetVersion = DotNetVersionsStorage.Instance.GetDotNetRuntimeVersion(compilation);
+			var dotNetVersion = DotNetVersionsStorage.Instance.GetDotNetRuntimeVersion(compilation, project.Id.Id);
 			var versionValidationResult = ValidateProjectVersion(project, dotNetVersion, analysisContext.TargetRuntime);
 
 			if (versionValidationResult.HasValue)
@@ -173,7 +173,21 @@ namespace CoreCompatibilyzer.Runner.Analysis
 			if (DotNetRunTimeComparer.Instance.Compare(projectVersion.Value, targetVersion) >= 0)
 			{
 				Log.Information("The .Net runtime version \"{ProjectDotNetVersion}\" of the project \"{ProjectName}\" " +
-								"is greater or equals to the target .Net runtime version \"{TargetDotNetVersion}\".",
+								"is greater or equals to the target .Net runtime version \"{TargetDotNetVersion}\". " +
+								"The project does not require check.",
+								projectVersion.Value, project.Name, targetVersion);
+				return RunResult.Success;
+			}
+
+			bool oneIsNetStandard21 = projectVersion is DotNetRuntime.DotNetStandard21 || targetVersion is DotNetRuntime.DotNetStandard21;
+			bool oneIsNetCore22_OrLower = (projectVersion >= DotNetRuntime.DotNetCore10 && projectVersion <= DotNetRuntime.DotNetCore22) ||
+										  (targetVersion >= DotNetRuntime.DotNetCore10 && targetVersion <= DotNetRuntime.DotNetCore22);
+
+			if (oneIsNetCore22_OrLower && oneIsNetStandard21)
+			{
+				Log.Information("The .Net runtime version \"{ProjectDotNetVersion}\" of the project \"{ProjectName}\" " +
+								"is compatible with the target .Net runtime version \"{TargetDotNetVersion}\". " +
+								"The project does not require check.",
 								projectVersion.Value, project.Name, targetVersion);
 				return RunResult.Success;
 			}

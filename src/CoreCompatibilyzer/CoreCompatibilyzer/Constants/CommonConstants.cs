@@ -9,6 +9,8 @@ namespace CoreCompatibilyzer.Constants
 			public const char ApiObsoletionMarker  = 'O';
 			public const char NamespaceSeparator   = '-';
 			public const char NestedTypesSeparator = '+';
+
+			public const char ErrorDocIdPrefix = '!';
 		}
 
 		public static class Strings

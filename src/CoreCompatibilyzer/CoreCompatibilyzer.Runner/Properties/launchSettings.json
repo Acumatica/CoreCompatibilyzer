@@ -18,7 +18,7 @@
     },
     "grouping files": {
       "commandName": "Project",
-      "commandLineArgs": "\"E:\\Repos\\CoreCompatibilyzer\\src\\Demo\\NetFramework\\DemoNetFramework.sln\" -v Information -g \"f\""
+      "commandLineArgs": "\"..\\..\\..\\..\\Demo\\NetFramework\\DemoNetFramework.sln\" -v Information -g \"f\""
     },
     "grouping types": {
       "commandName": "Project",
@@ -30,7 +30,7 @@
     },
     "grouping namespaces": {
       "commandName": "Project",
-      "commandLineArgs": "\"E:\\Repos\\CoreCompatibilyzer\\src\\Demo\\NetFramework\\DemoNetFramework.sln\" -v Information -g \"n\""
+      "commandLineArgs": "\"..\\..\\..\\..\\Demo\\NetFramework\\DemoNetFramework.sln\" -v Information -g \"n\""
     },
     "grouping namespaces + apis": {
       "commandName": "Project",
@@ -119,10 +119,6 @@
     "grouping files + namespaces + types + details": {
       "commandName": "Project",
       "commandLineArgs": "\"E:\\Repos\\CoreCompatibilyzer\\src\\Demo\\NetFramework\\DemoNetFramework.sln\" --withUsages -v Information -g \"fnt\""
-    },
-    "hackathon demo grouping files + namespaces + types + details": {
-      "commandName": "Project",
-      "commandLineArgs": "\"E:\\Repos\\Acuminator\\src\\Samples\\PX.Objects.HackathonDemo\\PX.Objects.HackathonDemo.sln\" --withUsages -v Information -g \"fnt\""
     }
   }
 }
