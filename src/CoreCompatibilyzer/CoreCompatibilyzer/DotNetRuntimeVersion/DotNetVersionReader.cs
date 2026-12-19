@@ -124,14 +124,8 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 			var parsedVersions = targetFrameworkAttributeInfos.Select(TryParseTargetFrameworkAttribute)
 															  .Where(parsedVersion => parsedVersion != null)
 															  .Select(parsedVersions => parsedVersions!.Value);
-			DotNetRuntime? minSupportedVersion = null;
 
-			foreach (DotNetRuntime version in parsedVersions)
-			{
-				if (minSupportedVersion == null || DotNetRunTimeComparer.Instance.Compare(minSupportedVersion.Value, version) > 0)
-					minSupportedVersion = version;
-			}
-
+			DotNetRuntime? minSupportedVersion = GetMinVersionFromVersions(parsedVersions);
 			return minSupportedVersion;
 		}
 
@@ -197,14 +191,7 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 			var preprocessorSymbolNames = syntaxTree.Options.PreprocessorSymbolNames;
 			var parsedVersions = ParseDotNetVersionsFromPreprocessorSymbols(preprocessorSymbolNames);
 
-			DotNetRuntime? minSupportedVersion = null;
-
-			foreach (DotNetRuntime version in parsedVersions)
-			{
-				if (minSupportedVersion == null || DotNetRunTimeComparer.Instance.Compare(minSupportedVersion.Value, version) > 0)
-					minSupportedVersion = version;
-			}
-
+			DotNetRuntime? minSupportedVersion = GetMinVersionFromVersions(parsedVersions);
 			return minSupportedVersion;
 		}
 
@@ -224,6 +211,19 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 					yield return dotNetRuntimeVersion;
 				}
 			}
+		}
+
+		private DotNetRuntime? GetMinVersionFromVersions(IEnumerable<DotNetRuntime> versions)
+		{
+			DotNetRuntime? minSupportedVersion = null;
+
+			foreach (DotNetRuntime version in versions)
+			{
+				if (minSupportedVersion == null || DotNetRunTimeComparer.Instance.Compare(minSupportedVersion.Value, version) > 0)
+					minSupportedVersion = version;
+			}
+
+			return minSupportedVersion;
 		}
 	}
 }
