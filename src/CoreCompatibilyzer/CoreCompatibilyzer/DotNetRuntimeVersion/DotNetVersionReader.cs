@@ -14,6 +14,9 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 		private static readonly char[] _versionSeparators = new[] { ',' };
 		private static readonly Dictionary<string, DotNetRuntime> _dotNetCoreVersions = new(StringComparer.OrdinalIgnoreCase)
 		{
+			{ "1.0", DotNetRuntime.DotNetCore10 },
+			{ "1.1", DotNetRuntime.DotNetCore11 },
+			{ "2.0", DotNetRuntime.DotNetCore20 },
 			{ "2.1", DotNetRuntime.DotNetCore21 },
 			{ "2.2", DotNetRuntime.DotNetCore22 },
 			{ "3.0", DotNetRuntime.DotNetCore30 },
@@ -21,11 +24,21 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 			{ "5.0", DotNetRuntime.DotNet5 },
 			{ "6.0", DotNetRuntime.DotNet6 },
 			{ "7.0", DotNetRuntime.DotNet7 },
-			{ "8.0", DotNetRuntime.DotNet8 }
+			{ "8.0", DotNetRuntime.DotNet8 },
+			{ "9.0", DotNetRuntime.DotNet9 },
+			{ "10.0", DotNetRuntime.DotNet10 },
+			{ "11.0", DotNetRuntime.DotNet11 },
 		};
 
 		private static readonly Dictionary<string, DotNetRuntime> _dotNetStandardVersions = new(StringComparer.OrdinalIgnoreCase)
 		{
+			{ "1.0", DotNetRuntime.DotNetStandard10 },
+			{ "1.1", DotNetRuntime.DotNetStandard11 },
+			{ "1.2", DotNetRuntime.DotNetStandard12 },
+			{ "1.3", DotNetRuntime.DotNetStandard13 },
+			{ "1.4", DotNetRuntime.DotNetStandard14 },
+			{ "1.5", DotNetRuntime.DotNetStandard15 },
+			{ "1.6", DotNetRuntime.DotNetStandard16 },
 			{ "2.0", DotNetRuntime.DotNetStandard20 },
 			{ "2.1", DotNetRuntime.DotNetStandard21 },
 		};
