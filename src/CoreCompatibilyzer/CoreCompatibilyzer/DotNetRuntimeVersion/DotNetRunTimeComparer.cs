@@ -8,14 +8,6 @@ public class DotNetRunTimeComparer : IComparer<DotNetRuntime>
 
 	public int Compare(DotNetRuntime x, DotNetRuntime y)
 	{
-		bool oneIsNetStandard20_Or_21 = (x is DotNetRuntime.DotNetStandard20 or DotNetRuntime.DotNetStandard21) || 
-										(y is DotNetRuntime.DotNetStandard20 or DotNetRuntime.DotNetStandard21);
-		bool oneIsNetCore20_Or_21 = (x is DotNetRuntime.DotNetCore20 or DotNetRuntime.DotNetCore21 or DotNetRuntime.DotNetCore22) ||
-									(y is DotNetRuntime.DotNetCore20 or DotNetRuntime.DotNetCore21 or DotNetRuntime.DotNetCore22);
-		
-		if (oneIsNetCore20_Or_21 && oneIsNetStandard20_Or_21)
-			return 0;
-
 		return TrivialCompare(x, y);
 	}
 
