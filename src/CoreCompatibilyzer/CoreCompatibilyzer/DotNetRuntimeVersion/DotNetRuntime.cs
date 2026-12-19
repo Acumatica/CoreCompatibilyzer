@@ -6,7 +6,11 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 {
 	public enum DotNetRuntime
 	{
-		DotNetFramework,
+		Undefined = 0,
+
+		// The order of versions is important for comparison purposes. The higher the version, the higher the value of the enum.
+
+		DotNetFramework = 1,
 
 		// .Net Standard versions
 		DotNetStandard10,
