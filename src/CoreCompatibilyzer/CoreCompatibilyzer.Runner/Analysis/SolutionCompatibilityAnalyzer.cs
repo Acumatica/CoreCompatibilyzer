@@ -145,7 +145,7 @@ namespace CoreCompatibilyzer.Runner.Analysis
 			Log.Debug("Obtained Roslyn compilation data for the project \"{ProjectName}\" successfully.", project.Name);
 			Log.Debug("Obtaining .Net runtime version targeted by the project \"{ProjectName}\".", project.Name);
 
-			var dotNetVersion = DotNetVersionsStorage.Instance.GetDotNetRuntimeVersion(compilation);
+			var dotNetVersion = DotNetVersionsStorage.Instance.GetDotNetRuntimeVersion(compilation, project.Id.Id);
 			var versionValidationResult = ValidateProjectVersion(project, dotNetVersion, analysisContext.TargetRuntime);
 
 			if (versionValidationResult.HasValue)
