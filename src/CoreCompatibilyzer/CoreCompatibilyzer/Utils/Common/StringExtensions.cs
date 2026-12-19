@@ -62,7 +62,7 @@ public static class StringExtensions
 		str.ThrowIfNull();
 
 		if (stringToCheck.IsEmpty())
-			return false;
+			return true;
 
 		return str.IndexOf(stringToCheck, compareType) >= 0;
 	}

@@ -86,9 +86,9 @@ namespace CoreCompatibilyzer.ApiData.Model
 			string docID = apiSymbol.GetDocumentationCommentId().NullIfWhiteSpace() ??
 						   throw new InvalidOperationException($"Failed to get Doc ID for symbol {apiSymbol.ToString()}");
 
-			bool isError = apiSymbol.Kind == SymbolKind.ErrorType ||
-						   apiSymbol.Name[0] == CommonConstants.Chars.ErrorDocIdPrefix;
-			if (isError)
+			bool hasError = apiSymbol.Kind == SymbolKind.ErrorType ||
+							docID[0] == CommonConstants.Chars.ErrorDocIdPrefix;
+			if (hasError)
 			{
 				docID = apiKind.GetDocIdPrefixChar() + docID.Substring(1);
 			}
