@@ -35,6 +35,8 @@ which is a common scenario for the solutions that have not been migrated yet.
 - Diagnostics reported on generic names no longer lose their location in the source code.
 - The retrieval of the API data is now cancelled correctly when the analysis is cancelled.
 - A potential null dereference in the comparison of two APIs has been fixed.
+- The support for projects targeting multiple .Net runtimes has been improved. CoreCompatibilyzer now analyzes all target frameworks of a project instead of only the first one.
+- CoreCompatibilyzer now supports analysis of more .Net runtimes.
 
 ## CoreCompatibilyzer 1.1.0: January 31, 2025
 CoreCompatibilyzer 1.1.0 provides the new features and bugfixes described in this section, as well as the features described below for previous versions of CoreCompatibilyzer.
