@@ -8,7 +8,7 @@ Most of the fixes in this release have been ported from the Acuminator banned AP
 ### New Features
 CoreCompatibilyzer 1.1.0 introduces the following new features:
 - The console runner now supports a non-interactive mode, which is useful for CI/CD pipelines. In this mode, the console runner does not prompt for user input and exits 
-with a non-zero exit code if any banned APIs are found. The non-interactive mode can be enabled by using the `--nonInteractive` command-line flag. 
+with a non-zero exit code if any banned APIs are found. The non-interactive mode can be enabled by using the `--nonInteractive` command-line flag.
 
 ### Platform Updates and Breaking Changes
 CoreCompatibilyzer 1.2.0 includes the following updates:
@@ -25,6 +25,7 @@ CoreCompatibilyzer 1.2.0 contains the following code fixes:
 the analysis of an unchanged code source can report more APIs than in the previous version.**
 - File-scoped namespace declarations, such as `namespace MyCompany.MyProduct;`, are no longer reported as uses of the namespace they declare. Previously, the analysis results depended on 
 whether a namespace was declared in the file-scoped form or in the block-scoped form.
+- The calculation of the target framework version has been improved. CoreCompatibilyzer now can determine the target .Net runtime version from the preprocessor symbols added to the project by MSBuild.
 - The analysis of calls that cannot be resolved to a single API has been fixed. When a call site is ambiguous, inaccessible, or cannot be resolved because of a missing reference, 
 CoreCompatibilyzer now selects the overload that matches the number of arguments at the call site instead of an arbitrary candidate. This affects mostly the analysis of code sources that do not compile, 
 which is a common scenario for the solutions that have not been migrated yet.
