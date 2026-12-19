@@ -65,7 +65,6 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 			{ "NETSTANDARD1_2", DotNetRuntime.DotNetStandard12 },
 			{ "NETSTANDARD1_1", DotNetRuntime.DotNetStandard11 },
 			{ "NETSTANDARD1_0", DotNetRuntime.DotNetStandard10 },
-			{ "NETSTANDARD"	  , DotNetRuntime.DotNetStandard10 },	// Pick minimum .Net Standard version if no version is specified
 
 			{ "NET11_0"		  , DotNetRuntime.DotNet11 },
 			{ "NET10_0"		  , DotNetRuntime.DotNet10 },
@@ -74,7 +73,6 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 			{ "NET7_0"		  , DotNetRuntime.DotNet7 },
 			{ "NET6_0"		  , DotNetRuntime.DotNet6 },
 			{ "NET5_0"		  , DotNetRuntime.DotNet5 },
-			{ "NET"			  , DotNetRuntime.DotNet5 },			// Pick minimum .Net version if no version is specified
 
 			{ "NETCOREAPP3_1" , DotNetRuntime.DotNetCore31 },
 			{ "NETCOREAPP3_0" , DotNetRuntime.DotNetCore30 },
@@ -83,7 +81,6 @@ namespace CoreCompatibilyzer.DotNetRuntimeVersion
 			{ "NETCOREAPP2_0" , DotNetRuntime.DotNetCore20 },
 			{ "NETCOREAPP1_1" , DotNetRuntime.DotNetCore11 },
 			{ "NETCOREAPP1_0" , DotNetRuntime.DotNetCore10 },
-			{ "NETCOREAPP"	  , DotNetRuntime.DotNetCore10 }		// // Pick minimum .Net Core version if no version is specified
 		};
 
 		private const string DotNetFrameworkPrefix = ".NETFramework";
