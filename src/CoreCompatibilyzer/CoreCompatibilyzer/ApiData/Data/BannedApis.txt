@@ -1,7 +1,6 @@
 N:Accessibility
 N:Debugging
 N:IEHost.Execute
-N:Microsoft
 N:Microsoft_VsaVb
 N:Microsoft.Activities.Build
 N:Microsoft.Activities.Build.Debugger
@@ -2971,7 +2970,6 @@ P:System.IdentityModel.Selectors-X509CertificateValidator.PeerOrChainTrust
 P:System.IdentityModel.Selectors-X509CertificateValidator.PeerTrust
 P:System.IdentityModel.Selectors-X509SecurityTokenAuthenticator.MapCertificateToWindowsAccount
 P:System.IdentityModel.Tokens-SamlAssertionKeyIdentifierClause.AssertionId
-P:System.IO-DirectoryInfo.FullName
 P:System.Net-ServicePointManager.CertificatePolicy
 P:System.Net.Sockets-SocketAsyncEventArgs.SocketClientAccessPolicyProtocol
 P:System.Net-WebRequest.CreatorInstance
@@ -3602,11 +3600,7 @@ M:Microsoft.Data.SqlClient-SqlDataAdapter.GetBatchedRecordsAffected(System.Int32
 M:Microsoft.Data.SqlClient-SqlDataAdapter.InitializeBatching
 M:Microsoft.Data.SqlClient-SqlDataAdapter.TerminateBatching
 M:Microsoft.Data.SqlClient-SqlParameterCollection.Add(System.String,System.Object)
-M:Microsoft.Extensions.DependencyInjection-ApplicationModelConventionExtensions.Add(System.Collections.Generic.IList{Microsoft.AspNetCore.Mvc.ApplicationModels.IApplicationModelConvention},Microsoft.AspNetCore.Mvc.ApplicationModels.IActionModelConvention)
-M:Microsoft.Extensions.DependencyInjection-ApplicationModelConventionExtensions.Add(System.Collections.Generic.IList{Microsoft.AspNetCore.Mvc.ApplicationModels.IApplicationModelConvention},Microsoft.AspNetCore.Mvc.ApplicationModels.IControllerModelConvention)
 M:Microsoft.Extensions.DependencyInjection-AuthenticationServiceCollectionExtensions.AddAuthentication(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Microsoft.AspNetCore.Authentication.SharedAuthenticationOptions})
-M:Microsoft.Extensions.DependencyInjection-AuthorizationServiceCollectionExtensions.AddAuthorization(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Microsoft.AspNetCore.Authorization.AuthorizationOptions})
-M:Microsoft.Extensions.DependencyInjection-AuthorizationServiceCollectionExtensions.AddAuthorization(Microsoft.Extensions.DependencyInjection.IServiceCollection)
 M:Microsoft.Extensions.DependencyInjection-DataProtectionServiceCollectionExtensions.ConfigureDataProtection(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Microsoft.AspNet.DataProtection.DataProtectionConfiguration})
 M:Microsoft.Extensions.DependencyInjection-ElmServiceCollectionExtensions.ConfigureElm(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Microsoft.AspNet.Diagnostics.Elm.ElmOptions})
 M:Microsoft.Extensions.DependencyInjection-IdentityServiceCollectionExtensions.AddIdentity``2(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Microsoft.AspNet.Identity.IdentityOptions})
