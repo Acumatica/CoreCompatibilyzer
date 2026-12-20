@@ -37,6 +37,7 @@ which is a common scenario for the solutions that have not been migrated yet.
 - A potential null dereference in the comparison of two APIs has been fixed.
 - The support for projects targeting multiple .Net runtimes has been improved. CoreCompatibilyzer now analyzes all target frameworks of a project instead of only the first one.
 - CoreCompatibilyzer now supports analysis of more .Net runtimes.
+- Updated the list of banned APIs incompatible with .Net Core 2.2. Several APIs were incorrectly considered missing in .Net Core 2.2.
 
 ## CoreCompatibilyzer 1.1.0: January 31, 2025
 CoreCompatibilyzer 1.1.0 provides the new features and bugfixes described in this section, as well as the features described below for previous versions of CoreCompatibilyzer.
