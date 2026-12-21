@@ -5,6 +5,10 @@ This document provides information about fixes, enhancements, and key features t
 CoreCompatibilyzer 1.2.0 provides the bugfixes and platform updates described in this section, as well as the features described below for previous versions of CoreCompatibilyzer. 
 Most of the fixes in this release have been ported from the Acuminator banned API analyzer, which shares its analysis engine with CoreCompatibilyzer.
 
+### Announcements
+CoreCompatibilyzer 1.2.0 drops the support of **Visual Studio 2022**, and early versions of **Visual Studio 2026**. The analyzer requires **Visual Studio 2026** version **18.9** or later. 
+The Visual Studio extension is now available only for **Visual Studio 2026**.
+
 ### New Features
 CoreCompatibilyzer 1.2.0 introduces the following new features:
 - The console runner now supports a non-interactive mode, which is useful for CI/CD pipelines. In this mode, the console runner does not prompt for user input and exits 
@@ -14,7 +18,7 @@ with a non-zero exit code if any banned APIs are found. The non-interactive mode
 CoreCompatibilyzer 1.2.0 includes the following updates:
 - The console runner now targets .Net 10.
 - The console runner was renamed to `CoreCompatibilyzer.Runner` to indicate that the runner is not based on .Net Framework.
-- The Roslyn packages have been updated to version 5.13.0, and the C# language version has been increased to 13.0.
+- The Roslyn packages have been updated to version 5.9.0, and the C# language version has been increased to 13.0.
 - The console runner no longer uses MSBuildLocator to find MSBuild. MSBuild is now located and registered automatically by the `Microsoft.CodeAnalysis.Workspaces.Msbuild` package. 
 The `--msBuildPath` option was removed from the console runner and documentation.
 - Vulnerable and deprecated NuGet packages have been removed or updated.
