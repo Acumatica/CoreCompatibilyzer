@@ -158,11 +158,23 @@ namespace CoreCompatibilyzer.Runner.Input
 						   """)]
 		public bool UseNonInteractiveMode { get; }
 
+
+		/// <summary>
+		/// An optional timeout for the loading of the project specified in seconds.<br/>
+		/// Values less than or equal to zero will be treated as no timeout. By default, the timeout is not set.
+		/// </summary>
+		[Option(longName: CommandLineArgNames.ProjectLoadTimeoutInSeconds, Default = -1,
+				HelpText = $"""
+						   Optional. An optional timeout for the loading of the project specified in seconds. 
+						   Values less than or equal to zero will be treated as no timeout. By default, the timeout is not set.
+						   """)]
+		public int ProjectLoadTimeoutInSeconds { get; }
+
 		// Constructor arguments order must be the same as the properties order. This allows command line parser to initialize immutable options object via constructor.
 		// See this for details: https://github.com/commandlineparser/commandline/wiki/Immutable-Options-Type
 		public CommandLineOptions(string codeSource, string? verbosity, bool disableSuppressionMechanism, bool includeApiUsages, bool includeAllDistinctApis,
 								  bool showMembersOfUsedType, string? reportGrouping, string? outputFileName, bool outputAbsolutePathsToUsages, 
-								  string? outputFormat, bool useNonInteractiveMode)
+								  string? outputFormat, bool useNonInteractiveMode, int projectLoadTimeoutInSeconds)
 		{
 			CodeSource 					= codeSource;
 			Verbosity 					= verbosity;
@@ -175,6 +187,7 @@ namespace CoreCompatibilyzer.Runner.Input
 			OutputAbsolutePathsToUsages = outputAbsolutePathsToUsages;
 			OutputFormat				= outputFormat;
 			UseNonInteractiveMode		= useNonInteractiveMode;
+			ProjectLoadTimeoutInSeconds = projectLoadTimeoutInSeconds;
 		}
 	}
 }

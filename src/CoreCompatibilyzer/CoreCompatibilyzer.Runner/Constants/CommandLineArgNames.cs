@@ -19,6 +19,8 @@ namespace CoreCompatibilyzer.Runner.Constants
 
 		public const string UseNonInteractiveMode = "non-interactive";
 
+		public const string ProjectLoadTimeoutInSeconds = "timeout";
+
 		public const char ReportGroupingShort = 'g';
 		public const string ReportGroupingLong = "grouping";
 

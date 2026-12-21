@@ -56,6 +56,9 @@ namespace CoreCompatibilyzer.Runner.Input
 		/// <inheritdoc cref="CommandLineOptions.OutputFormat"/>
 		public OutputFormat OutputFormat { get; }
 
+		/// <inheritdoc cref="CommandLineOptions.ProjectLoadTimeoutInSeconds"/>
+		public int ProjectLoadTimeoutInSeconds { get; set; }
+
 		/// <summary>
 		/// If true then the underlying OS is Linux.
 		/// </summary>
@@ -63,7 +66,7 @@ namespace CoreCompatibilyzer.Runner.Input
 
 		public AppAnalysisContext(ICodeSource codeSource, DotNetRuntime targetRuntime, bool disableSuppressionMechanism, ReportMode reportMode, 
 								  bool includeAllDistinctApis, GroupingMode groupingMode, bool showMembersOfUsedType, string? outputFileName, 
-								  bool outputAbsolutePathsToUsages, OutputFormat outputFormat)
+								  bool outputAbsolutePathsToUsages, OutputFormat outputFormat, int projectLoadTimeoutInSeconds)
 		{
 			CodeSource 					= codeSource.ThrowIfNull();
 			TargetRuntime 				= targetRuntime;
@@ -75,6 +78,7 @@ namespace CoreCompatibilyzer.Runner.Input
 			OutputFileName				= outputFileName.NullIfWhiteSpace();
 			OutputAbsolutePathsToUsages = outputAbsolutePathsToUsages;
 			OutputFormat				= outputFormat;
+			ProjectLoadTimeoutInSeconds = projectLoadTimeoutInSeconds;
 			IsRunningOnLinux			= RuntimeInformation.IsOSPlatform(OSPlatform.Linux);
 		}
 	}
