@@ -208,16 +208,77 @@ namespace CoreCompatibilyzer.Runner.Analysis
 																				 logAnalyzerExecutionTime: false);
 			CompilationWithAnalyzers compilationWithAnalyzers = compilation.WithAnalyzers(_diagnosticAnalyzers, compilationAnalysisOptions);
 
-			var diagnosticResults = await compilationWithAnalyzers.GetAnalyzerDiagnosticsAsync(cancellation).ConfigureAwait(false);
-			Log.Error("{Project} - Total Errors Count: {ErrorCount}", project.Name, diagnosticResults.Length);
+			var (diagnosticResults, cancelledByTimeout) = await GetDiagnosticsFromCompilationWithOptionalTimeoutAsync(
+																		project.Name, compilationWithAnalyzers, analysisContext, cancellation);
 
-			if (diagnosticResults.IsDefaultOrEmpty)
+			if (diagnosticResults == null || cancelledByTimeout)
+			{
+				Log.Warning("The load of {Project} was cancelled due to timeout", project.Name);
+				return (RunResult.Cancelled, Report: null, AnalysisData: null);
+			}
+
+			Log.Error("{Project} - Total Errors Count: {ErrorCount}", project.Name, diagnosticResults.Value.Length);
+
+			if (diagnosticResults.Value.IsDefaultOrEmpty)
 				return (RunResult.Success, Report: null, AnalysisData: null);
 
 			var diagnosticsWithApis		= new DiagnosticsWithBannedApis(diagnosticResults, analysisContext);
 			ProjectReport projectReport = _reportBuilder.BuildReport(diagnosticsWithApis, analysisContext, project, cancellation);
 
 			return (RunResult.RequirementsNotMet, projectReport, diagnosticsWithApis);
+		}
+
+		private async Task<(ImmutableArray<Diagnostic>? Results, bool CancelledByTimeout)> GetDiagnosticsFromCompilationWithOptionalTimeoutAsync(
+																										string projectName, 
+																										CompilationWithAnalyzers compilationWithAnalyzers,
+																										AppAnalysisContext analysisContext,
+																										CancellationToken outerCancellation)
+		{
+			if (analysisContext.ProjectLoadTimeoutInSeconds > 0)
+			{
+				var timeout = TimeSpan.FromSeconds(analysisContext.ProjectLoadTimeoutInSeconds);
+				Log.Information("Loading {Project} with {Timeout} timeout", projectName, timeout);
+
+				using var timeoutCancellationSource = new CancellationTokenSource(timeout);
+
+				if (outerCancellation != default)
+				{
+					using var combinedCancellation = CancellationTokenSource.CreateLinkedTokenSource(outerCancellation, timeoutCancellationSource.Token);
+					return await GetDiagnosticsFromSeparateWorkerThreadAsync(compilationWithAnalyzers, combinedCancellation.Token, 
+																			 timeOutCancellation: timeoutCancellationSource.Token)
+									.ConfigureAwait(false);
+				}
+				else
+				{
+					return await GetDiagnosticsFromSeparateWorkerThreadAsync(compilationWithAnalyzers, timeoutCancellationSource.Token,
+																			 timeOutCancellation: timeoutCancellationSource.Token)
+									.ConfigureAwait(false);
+				}
+			}
+			else
+			{
+				return await GetDiagnosticsFromSeparateWorkerThreadAsync(compilationWithAnalyzers, outerCancellation, 
+																		 timeOutCancellation: CancellationToken.None)
+								.ConfigureAwait(false);
+			}
+		}
+
+		private async Task<(ImmutableArray<Diagnostic>? Results, bool CancelledByTimeout)> GetDiagnosticsFromSeparateWorkerThreadAsync(
+																							CompilationWithAnalyzers compilationWithAnalyzers,
+																							CancellationToken combinedCancellation,
+																							CancellationToken timeOutCancellation)
+		{
+			try
+			{
+				var results = await Task.Run(() => compilationWithAnalyzers.GetAnalyzerDiagnosticsAsync(combinedCancellation), combinedCancellation)
+										.ConfigureAwait(false);
+				return (results, CancelledByTimeout: false);
+			}
+			catch (OperationCanceledException cancellationException) 
+			when (timeOutCancellation != default && cancellationException.CancellationToken == timeOutCancellation)
+			{
+				return (Results: null, CancelledByTimeout: true);
+			}
 		}
 
 		private CodeSourceReport CreateCodeSourceReport(AppAnalysisContext analysisContext, List<ProjectReport> projectReports, IEnumerable<Api> allDistinctApis)
