@@ -5,6 +5,10 @@ This document provides information about fixes, enhancements, and key features t
 CoreCompatibilyzer 1.2.0 provides the bugfixes and platform updates described in this section, as well as the features described below for previous versions of CoreCompatibilyzer. 
 Most of the fixes in this release have been ported from the Acuminator banned API analyzer, which shares its analysis engine with CoreCompatibilyzer.
 
+### Announcements
+CoreCompatibilyzer 1.2.0 drops the support of **Visual Studio 2022**, and early versions of **Visual Studio 2026**. The analyzer requires **Visual Studio 2026** version **18.9** or later. 
+The Visual Studio extension is now available only for **Visual Studio 2026**.
+
 ### New Features
 CoreCompatibilyzer 1.2.0 introduces the following new features:
 - The console runner now supports a non-interactive mode, which is useful for CI/CD pipelines. In this mode, the console runner does not prompt for user input and exits 
