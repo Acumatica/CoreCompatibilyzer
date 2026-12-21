@@ -11,23 +11,22 @@
     <Tags>acumatica;.Net Core 2.2 compatibility</Tags>
   </Metadata>
   <Installation>
-    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[18.5,)">
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[18.9,)">
       <ProductArchitecture>amd64</ProductArchitecture>
     </InstallationTarget>
-    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[18.5,)">
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[18.9,)">
       <ProductArchitecture>arm64</ProductArchitecture>
     </InstallationTarget>
   </Installation>
   <Dependencies>
     <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" Version="[4.7.2,)" d:Source="Manual" />
-    <Dependency Id="Microsoft.VisualStudio.MPF.11.0" DisplayName="Visual Studio MPF 11.0" Version="[11.0,12.0)" d:Source="Installed" />
   </Dependencies>
   <Assets>
     <Asset Type="Microsoft.VisualStudio.MefComponent" Path="|CoreCompatibilyzer|" d:Source="Project" d:ProjectName="CoreCompatibilyzer" />
     <Asset Type="Microsoft.VisualStudio.Analyzer" Path="|CoreCompatibilyzer|" d:Source="Project" d:ProjectName="CoreCompatibilyzer" />
   </Assets>
   <Prerequisites>
-    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" DisplayName="Visual Studio core editor" Version="[18.5,)" />
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" DisplayName="Visual Studio core editor" Version="[18.9,)" />
     <Prerequisite Id="Microsoft.VisualStudio.Component.Roslyn.LanguageServices" DisplayName="Roslyn Language Services" Version="[15.0,)" />
   </Prerequisites>
 </PackageManifest>
