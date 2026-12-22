@@ -37,8 +37,8 @@ internal class SolutionAnalysisRunner
 		}
 		catch (OperationCanceledException cancellationException)
 		{
-			Log.Warning(cancellationException, "The validation of \"{CodeSourcePath}\" for compatibility with .Net Core was cancelled.",
-						analysisContext.CodeSource.Location);
+			Log.Warning("The validation of \"{CodeSourcePath}\" for compatibility with .Net Core was cancelled.", analysisContext.CodeSource.Location);
+			Log.Debug(cancellationException, "Cancellation exception details");
 			runResult = RunResult.Cancelled;
 		}
 		catch (Exception exception)
