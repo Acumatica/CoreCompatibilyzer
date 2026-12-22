@@ -209,7 +209,7 @@ namespace CoreCompatibilyzer.Runner.Analysis
 			CompilationWithAnalyzers compilationWithAnalyzers = compilation.WithAnalyzers(_diagnosticAnalyzers, compilationAnalysisOptions);
 
 			var (diagnosticResults, cancelledByTimeout) = await GetDiagnosticsFromCompilationWithOptionalTimeoutAsync(
-																		project.Name, compilationWithAnalyzers, analysisContext, cancellation);
+																		project.Name, analysisContext, compilationWithAnalyzers, cancellation);
 
 			if (diagnosticResults == null || cancelledByTimeout)
 			{
@@ -229,53 +229,39 @@ namespace CoreCompatibilyzer.Runner.Analysis
 		}
 
 		private async Task<(ImmutableArray<Diagnostic>? Results, bool CancelledByTimeout)> GetDiagnosticsFromCompilationWithOptionalTimeoutAsync(
-																										string projectName, 
-																										CompilationWithAnalyzers compilationWithAnalyzers,
-																										AppAnalysisContext analysisContext,
-																										CancellationToken outerCancellation)
+																								string projectName, AppAnalysisContext analysisContext,
+																								CompilationWithAnalyzers compilationWithAnalyzers,
+																								CancellationToken cancellation)
 		{
 			if (analysisContext.ProjectLoadTimeoutInSeconds > 0)
 			{
 				var timeout = TimeSpan.FromSeconds(analysisContext.ProjectLoadTimeoutInSeconds);
 				Log.Information("Loading {Project} with {Timeout} timeout", projectName, timeout);
 
-				using var timeoutCancellationSource = new CancellationTokenSource(timeout);
-
-				if (outerCancellation != default)
-				{
-					using var combinedCancellation = CancellationTokenSource.CreateLinkedTokenSource(outerCancellation, timeoutCancellationSource.Token);
-					return await GetDiagnosticsFromSeparateWorkerThreadAsync(compilationWithAnalyzers, combinedCancellation.Token, 
-																			 timeOutCancellation: timeoutCancellationSource.Token)
-									.ConfigureAwait(false);
-				}
-				else
-				{
-					return await GetDiagnosticsFromSeparateWorkerThreadAsync(compilationWithAnalyzers, timeoutCancellationSource.Token,
-																			 timeOutCancellation: timeoutCancellationSource.Token)
-									.ConfigureAwait(false);
-				}
+				return await GetDiagnosticsFromSeparateWorkerThreadAsync(compilationWithAnalyzers, timeout, cancellation)
+								.ConfigureAwait(false);
 			}
 			else
 			{
-				return await GetDiagnosticsFromSeparateWorkerThreadAsync(compilationWithAnalyzers, outerCancellation, 
-																		 timeOutCancellation: CancellationToken.None)
+				return await GetDiagnosticsFromSeparateWorkerThreadAsync(compilationWithAnalyzers, timeout: null, cancellation)
 								.ConfigureAwait(false);
 			}
 		}
 
 		private async Task<(ImmutableArray<Diagnostic>? Results, bool CancelledByTimeout)> GetDiagnosticsFromSeparateWorkerThreadAsync(
 																							CompilationWithAnalyzers compilationWithAnalyzers,
-																							CancellationToken combinedCancellation,
-																							CancellationToken timeOutCancellation)
+																							TimeSpan? timeout, CancellationToken cancellation)
 		{
 			try
 			{
-				var results = await Task.Run(() => compilationWithAnalyzers.GetAnalyzerDiagnosticsAsync(combinedCancellation), combinedCancellation)
-										.ConfigureAwait(false);
+				var analysisTask = Task.Run(() => compilationWithAnalyzers.GetAnalyzerDiagnosticsAsync(cancellation), cancellation);
+				var results = timeout.HasValue
+					? await analysisTask.WaitAsync(timeout.Value, cancellation).ConfigureAwait(false)
+					: await analysisTask.WaitAsync(cancellation).ConfigureAwait(false);
+
 				return (results, CancelledByTimeout: false);
 			}
-			catch (OperationCanceledException cancellationException) 
-			when (timeOutCancellation != default && cancellationException.CancellationToken == timeOutCancellation)
+			catch (TimeoutException timeoutException) 
 			{
 				return (Results: null, CancelledByTimeout: true);
 			}
