@@ -154,7 +154,10 @@ namespace CoreCompatibilyzer.Runner
 					Log.Error($"The validation is finished. The validated {codeSourceTypeName} did not pass the validation.");
 					return;
 				case RunResult.Cancelled:
-					Log.Warning("The validation was cancelled.");
+					Log.Warning("The validation was cancelled by the user.");
+					return;
+				case RunResult.CancelledByTimeout:
+					Log.Warning("The validation of one or multiple projects in the analyzed code source was cancelled due to timeout.");
 					return;
 				case RunResult.RunTimeError:
 					Log.Error("A runtime error was encountered during the validation.");

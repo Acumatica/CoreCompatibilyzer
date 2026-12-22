@@ -11,8 +11,8 @@ The Visual Studio extension is now available only for **Visual Studio 2026**.
 
 ### New Features
 CoreCompatibilyzer 1.2.0 introduces the following new features:
-- A new optional command line argument `--timeout` allows you to specify timeout in seconds for loading projects of the analyzed solution. If the timeout is exceeded, 
-the loading of the currently analyzed project will be cancelled. By default, the timeout is not set.
+- A new optional command line argument `--timeout` allows you to specify timeout in seconds for the analysis of projects. If the timeout is exceeded, 
+the analysis of the currently validated project will be cancelled. By default, the timeout is not set.
 - The console runner now supports a non-interactive mode, which is useful for CI/CD pipelines. In this mode, the console runner does not prompt for user input and exits 
 with a non-zero exit code if any banned APIs are found. The non-interactive mode can be enabled by using the `--non-interactive` command-line flag.
 
@@ -25,7 +25,7 @@ CoreCompatibilyzer 1.2.0 includes the following updates:
 The `--msBuildPath` option was removed from the console runner and documentation.
 - Vulnerable and deprecated NuGet packages have been removed or updated.
 - Values of non-zero exit codes have been changed. The console runner now exits with: 
-   - `1` if the project load was cancelled by timeout. 
+   - `1` if the analysis of one or multiple projects was cancelled by timeout. 
    - `2` if any banned APIs are found.
    - `3` if the project was cancelled by the user.
    - `4` if the analysis failed because of a runtime error.

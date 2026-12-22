@@ -27,7 +27,7 @@ internal class AnalysisContextBuilder
 		var input = new AppAnalysisContext(codeSource, targetRuntime: DotNetRuntime.DotNetCore22, commandLineOptions.DisableSuppressionMechanism,
 										   reportMode, commandLineOptions.IncludeAllDistinctApis, groupingMode, commandLineOptions.ShowMembersOfUsedType,
 										   commandLineOptions.OutputFileName, commandLineOptions.OutputAbsolutePathsToUsages, outputFormat,
-										   commandLineOptions.ProjectLoadTimeoutInSeconds);
+										   commandLineOptions.ProjectAnalysisTimeoutInSeconds);
 		return input;
 	}
 

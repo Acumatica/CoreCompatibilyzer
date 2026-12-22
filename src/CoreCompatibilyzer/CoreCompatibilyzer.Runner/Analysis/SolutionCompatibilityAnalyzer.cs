@@ -213,11 +213,11 @@ namespace CoreCompatibilyzer.Runner.Analysis
 
 			if (diagnosticResults == null || cancelledByTimeout)
 			{
-				Log.Warning("The load of {Project} was cancelled due to timeout", project.Name);
+				Log.Warning("The analysis of \"{Project}\" was cancelled due to timeout", project.Name);
 				return (RunResult.CancelledByTimeout, Report: null, AnalysisData: null);
 			}
 
-			Log.Error("{Project} - Total Errors Count: {ErrorCount}", project.Name, diagnosticResults.Value.Length);
+			Log.Error("\"{Project}\" - Total Errors Count: {ErrorCount}", project.Name, diagnosticResults.Value.Length);
 
 			if (diagnosticResults.Value.IsDefaultOrEmpty)
 				return (RunResult.Success, Report: null, AnalysisData: null);
@@ -233,11 +233,11 @@ namespace CoreCompatibilyzer.Runner.Analysis
 																								CompilationWithAnalyzers compilationWithAnalyzers,
 																								CancellationToken outerCancellation)
 		{
-			if (analysisContext.ProjectLoadTimeoutInSeconds > 0)
+			if (analysisContext.ProjectAnalysisTimeoutInSeconds > 0)
 			{
-				var timeout = TimeSpan.FromSeconds(analysisContext.ProjectLoadTimeoutInSeconds);
+				var timeout = TimeSpan.FromSeconds(analysisContext.ProjectAnalysisTimeoutInSeconds);
 
-				Log.Information("Loading {Project} with {Timeout} timeout", projectName, timeout);
+				Log.Information("Analyzing \"{Project}\" with {Timeout} timeout", projectName, timeout);
 				
 				using var timeoutCancellationSource = new CancellationTokenSource(timeout);
 
@@ -283,7 +283,8 @@ namespace CoreCompatibilyzer.Runner.Analysis
 				return (Results: null, CancelledByTimeout: true);
 			}
 			catch (OperationCanceledException cancellationException) 
-			when (timeoutCancellation != default && cancellationException.CancellationToken == timeoutCancellation)
+			when (timeoutCancellation != default && 
+				 (cancellationException.CancellationToken == timeoutCancellation || timeoutCancellation.IsCancellationRequested))
 			{
 				return (Results: null, CancelledByTimeout: true);
 			}

@@ -57,8 +57,8 @@ namespace CoreCompatibilyzer.Runner.Input
 		/// <inheritdoc cref="CommandLineOptions.OutputFormat"/>
 		public OutputFormat OutputFormat { get; }
 
-		/// <inheritdoc cref="CommandLineOptions.ProjectLoadTimeoutInSeconds"/>
-		public int ProjectLoadTimeoutInSeconds { get; set; }
+		/// <inheritdoc cref="CommandLineOptions.ProjectAnalysisTimeoutInSeconds"/>
+		public int ProjectAnalysisTimeoutInSeconds { get; }
 
 		/// <summary>
 		/// If true then the underlying OS is Linux.
@@ -67,21 +67,21 @@ namespace CoreCompatibilyzer.Runner.Input
 
 		public AppAnalysisContext(ICodeSource codeSource, DotNetRuntime targetRuntime, bool disableSuppressionMechanism, ReportMode reportMode, 
 								  bool includeAllDistinctApis, GroupingMode groupingMode, bool showMembersOfUsedType, string? outputFileName, 
-								  bool outputAbsolutePathsToUsages, OutputFormat outputFormat, int projectLoadTimeoutInSeconds)
+								  bool outputAbsolutePathsToUsages, OutputFormat outputFormat, int projectAnalysisTimeoutInSeconds)
 		{
-			CodeSource 					= codeSource.ThrowIfNull();
-			TargetRuntime 				= targetRuntime;
-			DisableSuppressionMechanism = disableSuppressionMechanism;
-			ReportMode 					= reportMode;
-			IncludeAllDistinctApis		= includeAllDistinctApis;
-			Grouping 					= groupingMode;
-			ShowMembersOfUsedType		= showMembersOfUsedType;
-			OutputFileName				= outputFileName.NullIfWhiteSpace();
-			OutputAbsolutePathsToUsages = outputAbsolutePathsToUsages;
-			OutputFormat				= outputFormat;
-			ProjectLoadTimeoutInSeconds = projectLoadTimeoutInSeconds < CommonConstants.MaxSupportedTimeoutInSeconds
-				? projectLoadTimeoutInSeconds
-				: throw new ArgumentOutOfRangeException(nameof(projectLoadTimeoutInSeconds),
+			CodeSource 						= codeSource.ThrowIfNull();
+			TargetRuntime 					= targetRuntime;
+			DisableSuppressionMechanism 	= disableSuppressionMechanism;
+			ReportMode 						= reportMode;
+			IncludeAllDistinctApis			= includeAllDistinctApis;
+			Grouping 						= groupingMode;
+			ShowMembersOfUsedType			= showMembersOfUsedType;
+			OutputFileName					= outputFileName.NullIfWhiteSpace();
+			OutputAbsolutePathsToUsages 	= outputAbsolutePathsToUsages;
+			OutputFormat					= outputFormat;
+			ProjectAnalysisTimeoutInSeconds = projectAnalysisTimeoutInSeconds < CommonConstants.MaxSupportedTimeoutInSeconds
+				? projectAnalysisTimeoutInSeconds
+				: throw new ArgumentOutOfRangeException(nameof(projectAnalysisTimeoutInSeconds),
 							$"Timeout value must be lower than \"{CommonConstants.MaxSupportedTimeoutInSeconds}\" seconds");
 
 			IsRunningOnLinux = RuntimeInformation.IsOSPlatform(OSPlatform.Linux);

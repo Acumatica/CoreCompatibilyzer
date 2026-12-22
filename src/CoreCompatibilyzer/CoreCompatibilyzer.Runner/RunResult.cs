@@ -13,7 +13,7 @@ namespace CoreCompatibilyzer.Runner
 		Success = 0,
 
 		/// <summary>
-		/// Project load was cancelled by timeout.
+		/// Project analysis was cancelled by timeout.
 		/// </summary>
 		CancelledByTimeout = 1,
 
@@ -39,7 +39,7 @@ namespace CoreCompatibilyzer.Runner
 	internal static class RunResultHelper
 	{
 		public static bool IsError(this RunResult result) =>
-			result is not RunResult.Success or RunResult.Cancelled or RunResult.CancelledByTimeout;
+			result is not (RunResult.Success or RunResult.Cancelled or RunResult.CancelledByTimeout);
 
 		public static bool IsCancelled(this RunResult result) => result is RunResult.Cancelled or RunResult.CancelledByTimeout;
 
