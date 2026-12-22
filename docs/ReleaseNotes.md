@@ -24,6 +24,11 @@ CoreCompatibilyzer 1.2.0 includes the following updates:
 - The console runner no longer uses MSBuildLocator to find MSBuild. MSBuild is now located and registered automatically by the `Microsoft.CodeAnalysis.Workspaces.Msbuild` package. 
 The `--msBuildPath` option was removed from the console runner and documentation.
 - Vulnerable and deprecated NuGet packages have been removed or updated.
+- Values of non-zero exit codes have been changed. The console runner now exits with: 
+   - `1` if the project load was cancelled by timeout. 
+   - `2` if any banned APIs are found.
+   - `3` if the project was cancelled by the user.
+   - `4` if the analysis failed because of a runtime error.
 
 ### Code Fixes
 CoreCompatibilyzer 1.2.0 contains the following code fixes:

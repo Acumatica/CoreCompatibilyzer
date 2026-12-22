@@ -214,7 +214,7 @@ namespace CoreCompatibilyzer.Runner.Analysis
 			if (diagnosticResults == null || cancelledByTimeout)
 			{
 				Log.Warning("The load of {Project} was cancelled due to timeout", project.Name);
-				return (RunResult.Cancelled, Report: null, AnalysisData: null);
+				return (RunResult.CancelledByTimeout, Report: null, AnalysisData: null);
 			}
 
 			Log.Error("{Project} - Total Errors Count: {ErrorCount}", project.Name, diagnosticResults.Value.Length);
