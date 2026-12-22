@@ -159,14 +159,18 @@ namespace CoreCompatibilyzer.Runner.Input
 		public bool UseNonInteractiveMode { get; }
 
 
+
 		/// <summary>
 		/// An optional timeout specified in seconds for loading projects of the analyzed solution.<br/>
-		/// Values less than or equal to zero will be treated as no timeout. By default, the timeout is not set.
+		/// Values less than or equal to zero will be treated as no timeout. Timeout values must be lower than <see cref="CommonConstants.MaxSupportedTimeoutInSeconds"/>.<br/>
+		/// By default, the timeout is not set.
 		/// </summary>
-		[Option(longName: CommandLineArgNames.ProjectLoadTimeoutInSeconds, Default = -1,
+		[Option(longName: CommandLineArgNames.ProjectLoadTimeoutInSeconds, Default = -1, Max = CommonConstants.MaxSupportedTimeoutInSeconds,
 				HelpText = $"""
 						   Optional. An optional timeout specified in seconds for loading projects of the analyzed solution.
-						   Values less than or equal to zero will be treated as no timeout. By default, the timeout is not set.
+						   Values less than or equal to zero will be treated as no timeout. 
+						   Timeout values must be lower than \"{CommonConstants.MaxSupportedTimeoutInSecondsString}\" seconds.
+						   By default, the timeout is not set.
 						   """)]
 		public int ProjectLoadTimeoutInSeconds { get; }
 

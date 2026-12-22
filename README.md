@@ -54,7 +54,7 @@ Below is the list of command-line arguments.
 | `--format`                | The report output format, which can be one of the following: |
 |                           | - `text` to generate the report in plain text. This is the default output mode.  |
 |                           | - `json` to generate the report in JSON format.  |
-| `--timeout`               | Optional. An optional timeout specified in seconds for loading projects of the analyzed solution. Values less than or equal to zero will be treated as no timeout. By default, the timeout is not set. |
+| `--timeout`               | Optional. An optional timeout specified in seconds for loading projects of the analyzed solution. Values less than or equal to zero will be treated as no timeout. The timeout value must be lower than `4294967` seconds. By default, the timeout is not set. |
 | `--non-interactive`       | Optional. A flag that forces the console runner to run in non-interactive mode. In this mode, some interactive features such as interactive cancellation of the analysis with "Ctrl + C" are disabled. This mode is useful when CoreCompatibilyzer is executed in automated environments like CI/CD pipelines where no user interaction is possible. Some automated environments such as Azure Pipelines may throw an error if the application attempts to use one of the interactive features. |
 | `--help`                  | Displays the description of arguments. |
 | `--version`               | Displays the version information. |

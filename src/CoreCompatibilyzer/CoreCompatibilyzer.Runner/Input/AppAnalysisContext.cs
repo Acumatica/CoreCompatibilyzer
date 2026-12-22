@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 
 using CoreCompatibilyzer.DotNetRuntimeVersion;
 using CoreCompatibilyzer.Runner.Analysis.CodeSources;
+using CoreCompatibilyzer.Runner.Constants;
 using CoreCompatibilyzer.Runner.Output.Data;
 using CoreCompatibilyzer.Utils.Common;
 
@@ -78,8 +79,12 @@ namespace CoreCompatibilyzer.Runner.Input
 			OutputFileName				= outputFileName.NullIfWhiteSpace();
 			OutputAbsolutePathsToUsages = outputAbsolutePathsToUsages;
 			OutputFormat				= outputFormat;
-			ProjectLoadTimeoutInSeconds = projectLoadTimeoutInSeconds;
-			IsRunningOnLinux			= RuntimeInformation.IsOSPlatform(OSPlatform.Linux);
+			ProjectLoadTimeoutInSeconds = projectLoadTimeoutInSeconds < CommonConstants.MaxSupportedTimeoutInSeconds
+				? projectLoadTimeoutInSeconds
+				: throw new ArgumentOutOfRangeException(nameof(projectLoadTimeoutInSeconds),
+							$"Timeout value must be lower than \"{CommonConstants.MaxSupportedTimeoutInSeconds}\" seconds");
+
+			IsRunningOnLinux = RuntimeInformation.IsOSPlatform(OSPlatform.Linux);
 		}
 	}
 }
