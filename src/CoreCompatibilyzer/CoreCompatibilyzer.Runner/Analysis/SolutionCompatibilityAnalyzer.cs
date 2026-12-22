@@ -208,16 +208,86 @@ namespace CoreCompatibilyzer.Runner.Analysis
 																				 logAnalyzerExecutionTime: false);
 			CompilationWithAnalyzers compilationWithAnalyzers = compilation.WithAnalyzers(_diagnosticAnalyzers, compilationAnalysisOptions);
 
-			var diagnosticResults = await compilationWithAnalyzers.GetAnalyzerDiagnosticsAsync(cancellation).ConfigureAwait(false);
-			Log.Error("{Project} - Total Errors Count: {ErrorCount}", project.Name, diagnosticResults.Length);
+			var (diagnosticResults, cancelledByTimeout) = await GetDiagnosticsFromCompilationWithOptionalTimeoutAsync(
+																		project.Name, analysisContext, compilationWithAnalyzers, cancellation);
 
-			if (diagnosticResults.IsDefaultOrEmpty)
+			if (diagnosticResults == null || cancelledByTimeout)
+			{
+				Log.Warning("The analysis of \"{Project}\" was cancelled due to timeout", project.Name);
+				return (RunResult.CancelledByTimeout, Report: null, AnalysisData: null);
+			}
+
+			Log.Error("\"{Project}\" - Total Errors Count: {ErrorCount}", project.Name, diagnosticResults.Value.Length);
+
+			if (diagnosticResults.Value.IsDefaultOrEmpty)
 				return (RunResult.Success, Report: null, AnalysisData: null);
 
-			var diagnosticsWithApis		= new DiagnosticsWithBannedApis(diagnosticResults, analysisContext);
+			var diagnosticsWithApis		= new DiagnosticsWithBannedApis(diagnosticResults.Value, analysisContext);
 			ProjectReport projectReport = _reportBuilder.BuildReport(diagnosticsWithApis, analysisContext, project, cancellation);
 
 			return (RunResult.RequirementsNotMet, projectReport, diagnosticsWithApis);
+		}
+
+		private async Task<(ImmutableArray<Diagnostic>? Results, bool CancelledByTimeout)> GetDiagnosticsFromCompilationWithOptionalTimeoutAsync(
+																								string projectName, AppAnalysisContext analysisContext,
+																								CompilationWithAnalyzers compilationWithAnalyzers,
+																								CancellationToken outerCancellation)
+		{
+			if (analysisContext.ProjectAnalysisTimeoutInSeconds > 0)
+			{
+				var timeout = TimeSpan.FromSeconds(analysisContext.ProjectAnalysisTimeoutInSeconds);
+
+				Log.Information("Analyzing \"{Project}\" with {Timeout} timeout", projectName, timeout);
+				
+				using var timeoutCancellationSource = new CancellationTokenSource(timeout);
+
+				if (outerCancellation != default)
+				{
+					using var combinedCancellation = CancellationTokenSource.CreateLinkedTokenSource(outerCancellation, 
+																									 timeoutCancellationSource.Token);
+					return await GetDiagnosticsFromSeparateWorkerThreadAsync(compilationWithAnalyzers, timeout, combinedCancellation.Token,
+																			 timeoutCancellation: timeoutCancellationSource.Token)
+									.ConfigureAwait(false);
+				}
+				else
+				{
+					return await GetDiagnosticsFromSeparateWorkerThreadAsync(compilationWithAnalyzers, timeout, timeoutCancellationSource.Token,
+																			 timeoutCancellation: timeoutCancellationSource.Token)
+									.ConfigureAwait(false);
+				}
+			}
+			else
+			{
+				return await GetDiagnosticsFromSeparateWorkerThreadAsync(compilationWithAnalyzers, timeout: null, outerCancellation, 
+																		 timeoutCancellation: CancellationToken.None)
+								.ConfigureAwait(false);
+			}
+		}
+
+		private async Task<(ImmutableArray<Diagnostic>? Results, bool CancelledByTimeout)> GetDiagnosticsFromSeparateWorkerThreadAsync(
+																							CompilationWithAnalyzers compilationWithAnalyzers,
+																							TimeSpan? timeout, CancellationToken combinedCancellation,
+																							CancellationToken timeoutCancellation)
+		{
+			try
+			{
+				var analysisTask = Task.Run(() => compilationWithAnalyzers.GetAnalyzerDiagnosticsAsync(combinedCancellation), combinedCancellation);
+				var results = timeout.HasValue
+					? await analysisTask.WaitAsync(timeout.Value, combinedCancellation).ConfigureAwait(false)
+					: await analysisTask.WaitAsync(combinedCancellation).ConfigureAwait(false);
+
+				return (results, CancelledByTimeout: false);
+			}
+			catch (TimeoutException timeoutException) 
+			{
+				return (Results: null, CancelledByTimeout: true);
+			}
+			catch (OperationCanceledException cancellationException) 
+			when (timeoutCancellation != default && 
+				 (cancellationException.CancellationToken == timeoutCancellation || timeoutCancellation.IsCancellationRequested))
+			{
+				return (Results: null, CancelledByTimeout: true);
+			}
 		}
 
 		private CodeSourceReport CreateCodeSourceReport(AppAnalysisContext analysisContext, List<ProjectReport> projectReports, IEnumerable<Api> allDistinctApis)

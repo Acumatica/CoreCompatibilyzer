@@ -1,7 +1,7 @@
 # CoreCompatibilyzer Release Notes
 This document provides information about fixes, enhancements, and key features that are available in CoreCompatibilyzer.
 
-## CoreCompatibilyzer 1.2.0 (Current): December 17, 2026
+## CoreCompatibilyzer 1.2.0 (Current): December 22, 2026
 CoreCompatibilyzer 1.2.0 provides the bugfixes and platform updates described in this section, as well as the features described below for previous versions of CoreCompatibilyzer. 
 Most of the fixes in this release have been ported from the Acuminator banned API analyzer, which shares its analysis engine with CoreCompatibilyzer.
 
@@ -11,6 +11,8 @@ The Visual Studio extension is now available only for **Visual Studio 2026**.
 
 ### New Features
 CoreCompatibilyzer 1.2.0 introduces the following new features:
+- A new optional command line argument `--timeout` allows you to specify timeout in seconds for the analysis of projects. If the timeout is exceeded, 
+the analysis of the currently validated project will be cancelled. By default, the timeout is not set.
 - The console runner now supports a non-interactive mode, which is useful for CI/CD pipelines. In this mode, the console runner does not prompt for user input and exits 
 with a non-zero exit code if any banned APIs are found. The non-interactive mode can be enabled by using the `--non-interactive` command-line flag.
 
@@ -22,6 +24,11 @@ CoreCompatibilyzer 1.2.0 includes the following updates:
 - The console runner no longer uses MSBuildLocator to find MSBuild. MSBuild is now located and registered automatically by the `Microsoft.CodeAnalysis.Workspaces.Msbuild` package. 
 The `--msBuildPath` option was removed from the console runner and documentation.
 - Vulnerable and deprecated NuGet packages have been removed or updated.
+- Values of non-zero exit codes have been changed. The console runner now exits with: 
+   - `1` if the analysis of one or multiple projects was cancelled by timeout. 
+   - `2` if any banned APIs are found.
+   - `3` if the project was cancelled by the user.
+   - `4` if the analysis failed because of a runtime error.
 
 ### Code Fixes
 CoreCompatibilyzer 1.2.0 contains the following code fixes:

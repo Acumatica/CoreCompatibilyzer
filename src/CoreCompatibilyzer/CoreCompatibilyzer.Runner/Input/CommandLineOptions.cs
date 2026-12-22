@@ -158,23 +158,40 @@ namespace CoreCompatibilyzer.Runner.Input
 						   """)]
 		public bool UseNonInteractiveMode { get; }
 
+
+
+		/// <summary>
+		/// An optional timeout specified in seconds for the analysis of projects.<br/>
+		/// Values less than or equal to zero will be treated as no timeout. Timeout values must be lower than <see cref="CommonConstants.MaxSupportedTimeoutInSeconds"/>.<br/>
+		/// By default, the timeout is not set.
+		/// </summary>
+		[Option(longName: CommandLineArgNames.ProjectAnalysisTimeoutInSeconds, Default = -1,
+				HelpText = $"""
+						   Optional. An optional timeout specified in seconds for the analysis of projects.
+						   Values less than or equal to zero will be treated as no timeout. 
+						   Timeout values must be lower than "{CommonConstants.MaxSupportedTimeoutInSecondsString}" seconds.
+						   By default, the timeout is not set.
+						   """)]
+		public int ProjectAnalysisTimeoutInSeconds { get; }
+
 		// Constructor arguments order must be the same as the properties order. This allows command line parser to initialize immutable options object via constructor.
 		// See this for details: https://github.com/commandlineparser/commandline/wiki/Immutable-Options-Type
 		public CommandLineOptions(string codeSource, string? verbosity, bool disableSuppressionMechanism, bool includeApiUsages, bool includeAllDistinctApis,
 								  bool showMembersOfUsedType, string? reportGrouping, string? outputFileName, bool outputAbsolutePathsToUsages, 
-								  string? outputFormat, bool useNonInteractiveMode)
+								  string? outputFormat, bool useNonInteractiveMode, int projectAnalysisTimeoutInSeconds)
 		{
-			CodeSource 					= codeSource;
-			Verbosity 					= verbosity;
-			DisableSuppressionMechanism = disableSuppressionMechanism;
-			IncludeApiUsages			= includeApiUsages;
-			IncludeAllDistinctApis		= includeAllDistinctApis;
-			ShowMembersOfUsedType		= showMembersOfUsedType;
-			ReportGrouping 				= reportGrouping;
-			OutputFileName				= outputFileName;
-			OutputAbsolutePathsToUsages = outputAbsolutePathsToUsages;
-			OutputFormat				= outputFormat;
-			UseNonInteractiveMode		= useNonInteractiveMode;
+			CodeSource 						= codeSource;
+			Verbosity 						= verbosity;
+			DisableSuppressionMechanism 	= disableSuppressionMechanism;
+			IncludeApiUsages				= includeApiUsages;
+			IncludeAllDistinctApis			= includeAllDistinctApis;
+			ShowMembersOfUsedType			= showMembersOfUsedType;
+			ReportGrouping 					= reportGrouping;
+			OutputFileName					= outputFileName;
+			OutputAbsolutePathsToUsages 	= outputAbsolutePathsToUsages;
+			OutputFormat					= outputFormat;
+			UseNonInteractiveMode			= useNonInteractiveMode;
+			ProjectAnalysisTimeoutInSeconds = projectAnalysisTimeoutInSeconds;
 		}
 	}
 }

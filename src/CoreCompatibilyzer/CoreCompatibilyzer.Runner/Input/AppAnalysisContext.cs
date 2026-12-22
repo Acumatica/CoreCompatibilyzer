@@ -3,6 +3,7 @@ using System.Runtime.InteropServices;
 
 using CoreCompatibilyzer.DotNetRuntimeVersion;
 using CoreCompatibilyzer.Runner.Analysis.CodeSources;
+using CoreCompatibilyzer.Runner.Constants;
 using CoreCompatibilyzer.Runner.Output.Data;
 using CoreCompatibilyzer.Utils.Common;
 
@@ -56,6 +57,9 @@ namespace CoreCompatibilyzer.Runner.Input
 		/// <inheritdoc cref="CommandLineOptions.OutputFormat"/>
 		public OutputFormat OutputFormat { get; }
 
+		/// <inheritdoc cref="CommandLineOptions.ProjectAnalysisTimeoutInSeconds"/>
+		public int ProjectAnalysisTimeoutInSeconds { get; }
+
 		/// <summary>
 		/// If true then the underlying OS is Linux.
 		/// </summary>
@@ -63,19 +67,24 @@ namespace CoreCompatibilyzer.Runner.Input
 
 		public AppAnalysisContext(ICodeSource codeSource, DotNetRuntime targetRuntime, bool disableSuppressionMechanism, ReportMode reportMode, 
 								  bool includeAllDistinctApis, GroupingMode groupingMode, bool showMembersOfUsedType, string? outputFileName, 
-								  bool outputAbsolutePathsToUsages, OutputFormat outputFormat)
+								  bool outputAbsolutePathsToUsages, OutputFormat outputFormat, int projectAnalysisTimeoutInSeconds)
 		{
-			CodeSource 					= codeSource.ThrowIfNull();
-			TargetRuntime 				= targetRuntime;
-			DisableSuppressionMechanism = disableSuppressionMechanism;
-			ReportMode 					= reportMode;
-			IncludeAllDistinctApis		= includeAllDistinctApis;
-			Grouping 					= groupingMode;
-			ShowMembersOfUsedType		= showMembersOfUsedType;
-			OutputFileName				= outputFileName.NullIfWhiteSpace();
-			OutputAbsolutePathsToUsages = outputAbsolutePathsToUsages;
-			OutputFormat				= outputFormat;
-			IsRunningOnLinux			= RuntimeInformation.IsOSPlatform(OSPlatform.Linux);
+			CodeSource 						= codeSource.ThrowIfNull();
+			TargetRuntime 					= targetRuntime;
+			DisableSuppressionMechanism 	= disableSuppressionMechanism;
+			ReportMode 						= reportMode;
+			IncludeAllDistinctApis			= includeAllDistinctApis;
+			Grouping 						= groupingMode;
+			ShowMembersOfUsedType			= showMembersOfUsedType;
+			OutputFileName					= outputFileName.NullIfWhiteSpace();
+			OutputAbsolutePathsToUsages 	= outputAbsolutePathsToUsages;
+			OutputFormat					= outputFormat;
+			ProjectAnalysisTimeoutInSeconds = projectAnalysisTimeoutInSeconds < CommonConstants.MaxSupportedTimeoutInSeconds
+				? projectAnalysisTimeoutInSeconds
+				: throw new ArgumentOutOfRangeException(nameof(projectAnalysisTimeoutInSeconds),
+							$"Timeout value must be lower than \"{CommonConstants.MaxSupportedTimeoutInSeconds}\" seconds");
+
+			IsRunningOnLinux = RuntimeInformation.IsOSPlatform(OSPlatform.Linux);
 		}
 	}
 }
