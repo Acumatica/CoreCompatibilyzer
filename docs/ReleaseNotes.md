@@ -1,7 +1,7 @@
 # CoreCompatibilyzer Release Notes
 This document provides information about fixes, enhancements, and key features that are available in CoreCompatibilyzer.
 
-## CoreCompatibilyzer 1.2.0 (Current): December 17, 2026
+## CoreCompatibilyzer 1.2.0 (Current): December 22, 2026
 CoreCompatibilyzer 1.2.0 provides the bugfixes and platform updates described in this section, as well as the features described below for previous versions of CoreCompatibilyzer. 
 Most of the fixes in this release have been ported from the Acuminator banned API analyzer, which shares its analysis engine with CoreCompatibilyzer.
 

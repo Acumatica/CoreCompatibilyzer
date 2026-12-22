@@ -222,7 +222,7 @@ namespace CoreCompatibilyzer.Runner.Analysis
 			if (diagnosticResults.Value.IsDefaultOrEmpty)
 				return (RunResult.Success, Report: null, AnalysisData: null);
 
-			var diagnosticsWithApis		= new DiagnosticsWithBannedApis(diagnosticResults, analysisContext);
+			var diagnosticsWithApis		= new DiagnosticsWithBannedApis(diagnosticResults.Value, analysisContext);
 			ProjectReport projectReport = _reportBuilder.BuildReport(diagnosticsWithApis, analysisContext, project, cancellation);
 
 			return (RunResult.RequirementsNotMet, projectReport, diagnosticsWithApis);
