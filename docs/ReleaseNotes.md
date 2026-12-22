@@ -11,6 +11,8 @@ The Visual Studio extension is now available only for **Visual Studio 2026**.
 
 ### New Features
 CoreCompatibilyzer 1.2.0 introduces the following new features:
+- A new optional command line argument `--timeout` allows you to specify timeout in seconds for loading projects of the analyzed solution. If the timeout is exceeded, 
+the loading of the currently analyzed project will be cancelled. By default, the timeout is not set.
 - The console runner now supports a non-interactive mode, which is useful for CI/CD pipelines. In this mode, the console runner does not prompt for user input and exits 
 with a non-zero exit code if any banned APIs are found. The non-interactive mode can be enabled by using the `--non-interactive` command-line flag.
 

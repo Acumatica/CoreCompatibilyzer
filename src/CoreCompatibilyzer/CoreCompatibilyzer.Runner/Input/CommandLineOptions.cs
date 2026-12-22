@@ -160,12 +160,12 @@ namespace CoreCompatibilyzer.Runner.Input
 
 
 		/// <summary>
-		/// An optional timeout for the loading of the project specified in seconds.<br/>
+		/// An optional timeout specified in seconds for loading projects of the analyzed solution.<br/>
 		/// Values less than or equal to zero will be treated as no timeout. By default, the timeout is not set.
 		/// </summary>
 		[Option(longName: CommandLineArgNames.ProjectLoadTimeoutInSeconds, Default = -1,
 				HelpText = $"""
-						   Optional. An optional timeout for the loading of the project specified in seconds. 
+						   Optional. An optional timeout specified in seconds for loading projects of the analyzed solution.
 						   Values less than or equal to zero will be treated as no timeout. By default, the timeout is not set.
 						   """)]
 		public int ProjectLoadTimeoutInSeconds { get; }
